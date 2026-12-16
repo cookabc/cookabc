@@ -24,7 +24,7 @@ Hi, I’m **cookabc**. I make small tools that help you tell things apart: a wor
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-dark.svg">
-  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick: a rally is buyers pushing prices up; a selloff is sellers pushing them down. More pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 7 packs, 252 entries (215 distinct meanings), 152 confusion pairs, 137 lessons, 1,803 prompts.">
+  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick: a rally is buyers pushing prices up; a selloff is sellers pushing them down. More pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts.">
 </picture>
 </a>
 
@@ -70,7 +70,7 @@ Five columns follow the work: find a direction → build a visual language → m
 <details>
 <summary>About these sheets</summary>
 
-Each sheet is printed in two inks, like a risograph proof: blue for what to keep, red for what to strike. Every word on them comes from the live products — Kachi’s rally / selloff card, and Wayseeker’s [prescription No. 3u1xmp](https://wayseeker.vercel.app/?plan=3u1xmp). The screens are unretouched captures of the live sites, taken on 1 November 2026 at 1440 px and 390 px wide. Counts are from each repository on that date.
+Each sheet is printed in two inks, like a risograph proof: blue for what to keep, red for what to strike. Every word on them comes from the live products — Kachi’s rally / selloff card, and Wayseeker’s [prescription No. 3u1xmp](https://wayseeker.vercel.app/?plan=3u1xmp). The screens are unretouched captures of the live sites, taken on 16 December 2026 at 1440 px and 390 px wide. Counts are from each repository on that date.
 
 </details>
 

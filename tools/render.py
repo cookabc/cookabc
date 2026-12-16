@@ -411,7 +411,7 @@ def kachi(theme, mobile=False):
         "Kachi: the pair rally / selloff set large, rally in blue and selloff in red. "
         f"The trick: {KACHI_TRICK} More pairs from the course: "
         + ", ".join(f"{a} / {b}" for a, b in KACHI_PAIRS)
-        + ". 7 packs, 252 entries (215 distinct meanings), 152 confusion pairs, 137 lessons, 1,803 prompts."
+        + ". 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts."
     )
     w = 800 if mobile else 1600
     s = Sheet(w, 0, theme, "Kachi — rally / selloff", desc)
@@ -459,11 +459,11 @@ def kachi(theme, mobile=False):
     s.rule(MARGIN, y, w - MARGIN, y, width=1)
     y += 48
     if mobile:
-        s.fill(PIXEL.path("7 PACKS · 252 ENTRIES · 152 PAIRS", s.slug, MARGIN, y, tnum=True), "ink")
-        s.fill(PIXEL.path("137 LESSONS · 1,803 PROMPTS", s.slug, MARGIN, y + 36, tnum=True), "ink")
+        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS", s.slug, MARGIN, y, tnum=True), "ink")
+        s.fill(PIXEL.path("159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, y + 36, tnum=True), "ink")
         y += 36
     else:
-        s.fill(PIXEL.path("7 PACKS · 252 ENTRIES · 152 PAIRS · 137 LESSONS · 1,803 PROMPTS", s.slug, MARGIN, y, tnum=True), "ink")
+        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS · 159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, y, tnum=True), "ink")
         s.swatches(w - MARGIN - 196, y - 18)
     s.finish(y + 64)
     write(f"kachi-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
@@ -522,7 +522,7 @@ def screens(name, host, theme, mobile=False):
         plate_frame(canvas, (x, y, x + ph_w, y + ph.height), theme)
         draw = ImageDraw.Draw(canvas)
         draw.text((margin, 72), host.upper(), font=font, fill=t["ink"])
-        draw.text((margin, y + ph.height + 44), "PHONE · 390 PX · 2026-11-01", font=font, fill=t["ink"])
+        draw.text((margin, y + ph.height + 44), "PHONE · 390 PX · 2026-12-16", font=font, fill=t["ink"])
     else:
         W = 1600
         font = pixel_font(24)
@@ -545,7 +545,7 @@ def screens(name, host, theme, mobile=False):
         draw.text((margin, top + h + 44), "DESKTOP · 1440 PX", font=font, fill=t["ink"])
         label = "PHONE · 390 PX"
         draw.text((px, top + h + 44), label, font=font, fill=t["ink"])
-        right = "UNRETOUCHED · 2026-11-01"
+        right = "UNRETOUCHED · 2026-12-16"
         draw.text((W - margin - draw.textlength(right, font=font), 72), right, font=font, fill=t["ink"])
     crop_marks(draw, canvas.size, theme)
     out = OUT / f"{name}-screens{'-mobile' if mobile else ''}-{theme}.png"

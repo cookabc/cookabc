@@ -24,7 +24,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-dark.svg">
-  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门：rally 是买盘把价格推高，selloff 是卖盘把价格砸低。更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。7 个内容包、252 个条目（215 个不同词义）、152 组词对、137 节课、1,803 道题。">
+  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门：rally 是买盘把价格推高，selloff 是卖盘把价格砸低。更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。8 个内容包、281 个条目（244 个不同词义）、167 组词对、159 节课、2,032 道题。">
 </picture>
 </a>
 
@@ -70,7 +70,7 @@
 <details>
 <summary>关于这几张版样</summary>
 
-每张版样都只用两种油墨，像一张孔版印刷的打样：蓝色印要留下的，红色印要划掉的。版上的每个词都来自线上产品：Kachi 的 rally / selloff 卡片，和 Wayseeker 的[第 3u1xmp 号处方](https://wayseeker.vercel.app/?plan=3u1xmp)。版样上的英文与产品界面保持一致。截图是 2026-11-01 在 1440 px 和 390 px 宽度下拍摄的线上实拍，没有修图；数字取自各仓库当天的版本。
+每张版样都只用两种油墨，像一张孔版印刷的打样：蓝色印要留下的，红色印要划掉的。版上的每个词都来自线上产品：Kachi 的 rally / selloff 卡片，和 Wayseeker 的[第 3u1xmp 号处方](https://wayseeker.vercel.app/?plan=3u1xmp)。版样上的英文与产品界面保持一致。截图是 2026-12-16 在 1440 px 和 390 px 宽度下拍摄的线上实拍，没有修图；数字取自各仓库当天的版本。
 
 </details>
 

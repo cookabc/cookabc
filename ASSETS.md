@@ -21,7 +21,7 @@ matches the code.
 - `*-proof-*.svg`: typeset sheets. Every word on them comes from the products.
   Kachi uses the rally / selloff concept and trick from
   `content/packs/t1-finance-news/en-US/course.json`, plus pairs and counts
-  from all six packs. Wayseeker uses prescription 3u1xmp, copied from the live
+  from all eight packs. Wayseeker uses prescription 3u1xmp, copied from the live
   site's Markdown export.
 - `*-screens-*.png`: unretouched captures of the live sites, made by
   `tools/capture.mjs` at 1440 px (desktop) and 390 px (phone). They are scaled
