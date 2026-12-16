@@ -260,10 +260,10 @@ def masthead(theme, mobile=False):
         w,
         0,
         theme,
-        "cookabc — two tools for telling things apart",
+        "cookabc — two ways to learn finance by doing",
         "The name cookabc printed in two inks, blue and red, a few pixels out of register so the "
         "overprint shows. On load the two plates slide in from opposite sides and land almost "
-        "together. Beneath: two tools for telling things apart.",
+        "together. Beneath: two ways to learn finance by doing.",
     )
     s.style.append(MOTION)
     if mobile:
@@ -277,109 +277,95 @@ def masthead(theme, mobile=False):
     y = baseline + (52 if not mobile else 44)
     s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
     if mobile:
-        s.fill(LABEL.path("TWO TOOLS FOR TELLING", 40, MARGIN, y + 62), "ink")
-        s.fill(LABEL.path("THINGS APART.", 40, MARGIN, y + 108), "ink")
-        s.fill(PIXEL.path("两件帮你分清事物的小工具", s.slug, MARGIN, y + 160), "a")
+        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE", 36, MARGIN, y + 60), "ink")
+        s.fill(LABEL.path("BY DOING.", 36, MARGIN, y + 104), "ink")
+        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, MARGIN, y + 158), "a")
         s.target(w - MARGIN - 18, y + 96)
         bottom = y + 220
     else:
-        s.fill(LABEL.path("TWO TOOLS FOR TELLING THINGS APART.", 42, MARGIN, y + 66), "ink")
-        s.fill(PIXEL.path("两件帮你分清事物的小工具", s.slug, w - MARGIN - 70, y + 60, "end"), "a")
+        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE BY DOING.", 40, MARGIN, y + 64), "ink")
+        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, w - MARGIN - 70, y + 58, "end"), "a")
         s.target(w - MARGIN - 18, y + 50)
         bottom = y + 130
     s.finish(bottom)
     write(f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
-# ---------------------------------------------------------------- proof A: Wayseeker
+# ---------------------------------------------------------------- proof A: Kachi 交易街
 
-# Prescription No. 3u1xmp, copied from the live site's Markdown export.
-PRESCRIPTION = [
-    ("A", "FIND A DIRECTION", "generic “delight” decks with no concrete reference", "NEAL.FUN"),
-    ("B", "BUILD A VISUAL LANGUAGE", "vague redesign chats", "IMPECCABLE"),
-    ("C", "MAKE IT MOVE", "“add a little bounce” without a target", "60FPS"),
-    ("D", "STUDY THE REAL THING", "guessing funnel steps from memory", "MOBBIN"),
-    ("E", "FINISH AND SHARE", "fighting export pipelines for agent-built slides", "MAGIC SLIDE"),
+KACHI_GAME_STOPS = [
+    ("1", "ALLOCATION", "分配资金", "Broad ETF · single stock · cash"),
+    ("2", "LIMIT ORDERS", "限价下单", "Limit · market · wait"),
+    ("3", "EARNINGS", "财报估值", "Profit, EPS and P/E"),
+    ("4", "OPTION EXPIRY", "期权到期", "Call option and break-even"),
+    ("5", "LEVERAGE", "杠杆压力", "Margin, liquidation line and the coaster"),
+    ("6", "WALLET SAFETY", "钱包安全", "Six stamps and the risk line"),
 ]
 
 
-def arrow(s, x1, x2, y, ink="a"):
-    s.add(
-        f'<path d="M{x1:.1f} {y:.1f}H{x2 - 2:.1f}M{x2 - 13:.1f} {y - 9:.1f}L{x2:.1f} {y:.1f}L{x2 - 13:.1f} {y + 9:.1f}" '
-        f'stroke="{s.t[ink]}" stroke-width="2.6" fill="none" stroke-linecap="square"/>'
-    )
+def code_disc(s, x, y, label, r=21, ink="ink"):
+    s.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{s.t[ink]}" stroke-width="1.8"/>')
+    s.fill(LABEL.path(label, r * 1.1, x, y + r * 0.4, "middle"), ink)
 
 
-def code_disc(s, x, y, letter, r=21):
-    s.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{s.t["ink"]}" stroke-width="1.8"/>')
-    s.fill(LABEL.path(letter, r * 1.1, x, y + r * 0.4, "middle"), "ink")
-
-
-def struck(s, text, size, x, y):
-    """A habit: set in ink, struck once by plate B."""
-    s.fill(TEXT.path(text, size, x, y), "ink")
-    width = TEXT.width(text, size)
-    s.add(
-        f'<path d="M{x - 3:.1f} {y - size * 0.3:.1f}H{x + width + 3:.1f}" stroke="{s.t["b"]}" '
-        f'stroke-width="{max(2.5, size * 0.1):.1f}" style="mix-blend-mode:{s.t["blend"]}"/>'
-    )
-    return width
-
-
-def wayseeker(theme, mobile=False):
+def kachi_game(theme, mobile=False):
     desc = (
-        "Wayseeker prescription No. 3u1xmp. Under the question What are you settling for?, five "
-        "habits are struck out in red, each replaced by a tool printed in blue: "
-        + "; ".join(f"{h} → {t.title()}" for _, _, h, t in PRESCRIPTION)
-        + "."
+        "Kachi 交易街: six stops played for stamps with $10,000 of virtual money — "
+        + "; ".join(f"{n}. {zh} ({en}): {note}" for n, en, zh, note in KACHI_GAME_STOPS)
+        + ". Each stop offers three tickets; standard tier needs six stamps, 70 points and a $7,000 risk line. "
+        "Night market, leverage coaster and post office letters. No account, no real money, no investment advice."
     )
     w = 800 if mobile else 1600
-    s = Sheet(w, 0, theme, "Wayseeker — what are you settling for?", desc)
-    top = slug(s, "PLATE A · WAYSEEKER", "Rx No. 3u1xmp", right_ink="b")
+    s = Sheet(w, 0, theme, "Kachi 交易街 — play the street", desc)
+    top = slug(s, "PLATE B · KACHI 交易街", None if mobile else "SIX STOPS · $10,000")
+    s.fill(PIXEL.path("Kachi 交易街 · 六站投资冒险", s.slug, MARGIN, top + 48), "a")
     if mobile:
-        size = (w - 2 * MARGIN) / DISPLAY.width("SETTLING FOR?", 1)
-        y = top + 26 + size * 0.74
-        two_plates(s, DISPLAY.path("WHAT ARE YOU", size, MARGIN, y), 2)
-        y += size * 0.92
-        two_plates(s, DISPLAY.path("SETTLING FOR?", size, MARGIN, y), 2)
+        size = (w - 2 * MARGIN) / DISPLAY.width("PLAY THE", 1)
+        y = top + 58 + size * 0.74
+        two_plates(s, DISPLAY.path("PLAY THE", size, MARGIN, y), 2)
+        y += size * 0.9
+        two_plates(s, DISPLAY.path("STREET.", size, MARGIN, y), 2)
     else:
-        size = (w - 2 * MARGIN) / DISPLAY.width("WHAT ARE YOU SETTLING FOR?", 1)
-        y = top + 26 + size * 0.74
-        two_plates(s, DISPLAY.path("WHAT ARE YOU SETTLING FOR?", size, MARGIN, y), 3)
-    y += 44
+        size = (w - 2 * MARGIN) / DISPLAY.width("PLAY THE STREET.", 1)
+        y = top + 66 + size * 0.74
+        two_plates(s, DISPLAY.path("PLAY THE STREET.", size, MARGIN, y), 3)
+    y += size * 0.25 + 30
     s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
-    y += 20
-    for code, stage, habit, tool in PRESCRIPTION:
+    y += 26
+    for n, en, zh, note in KACHI_GAME_STOPS:
+        row = y
         if mobile:
-            code_disc(s, MARGIN + 21, y + 40, code)
-            x = MARGIN + 66
-            s.fill(PIXEL.path(stage, s.slug, x, y + 34), "ink")
-            s.fill(DISPLAY.path(tool, 64, x, y + 96), "a")
-            yy = y + 140
-            for line in TEXT.wrap(habit, 34, w - MARGIN - x):
-                struck(s, line, 34, x, yy)
-                yy += 44
-            y = yy + 4
+            code_disc(s, MARGIN + 19, row + 28, n, r=18, ink="a")
+            x = MARGIN + 52
+            s.fill(PIXEL.path(zh, 32, x, row + 38), "ink")
+            s.fill(LABEL.path(en, 24, x + PIXEL.width(zh, 32) + 16, row + 36), "a")
+            y = row + 72
+            for line in TEXT.wrap(note, 28, w - MARGIN - x):
+                s.fill(TEXT.path(line, 28, x, y), "ink")
+                y += 34
+            y += 2
         else:
-            code_disc(s, MARGIN + 21, y + 44, code)
-            x = MARGIN + 66
-            s.fill(PIXEL.path(stage, s.slug, x, y + 34), "ink")
-            hw = struck(s, habit, 32, x, y + 74)
-            tw = DISPLAY.width(tool, 72)
-            arrow(s, x + hw + 30, w - MARGIN - tw - 28, y + 63)
-            s.fill(DISPLAY.path(tool, 72, w - MARGIN, y + 86, "end"), "a")
-            y += 112
+            code_disc(s, MARGIN + 21, row + 34, n, r=20, ink="a")
+            x = MARGIN + 60
+            s.fill(PIXEL.path(zh, 34, x, row + 46), "ink")
+            s.fill(LABEL.path(en, 28, x + PIXEL.width(zh, 34) + 26, row + 45), "ink")
+            s.fill(TEXT.path(note, 27, w - MARGIN, row + 44, "end"), "ink")
+            y = row + 76
         s.rule(MARGIN, y, w - MARGIN, y, width=1, extra=' stroke-dasharray="3 6"')
-        y += 8
-    y += 44
-    s.fill(PIXEL.path("29 HABITS · 29 DRAWERS · 5 COLUMNS", s.slug, MARGIN, y, tnum=True), "ink")
+        y += 10
+    y += 30
+    s.fill(PIXEL.path("每站三张票 · 一张票据 · 一枚章 · 只用虚拟资金", 30, MARGIN, y + 8), "ink")
+    y += 46
+    s.fill(LABEL.path("STANDARD TIER · SIX STAMPS · 70 POINTS · $7,000 RISK LINE", 26, MARGIN, y + 8), "b")
+    y += 40
+    s.fill(LABEL.path("NIGHT MARKET · LEVERAGE COASTER · POST OFFICE LETTERS", 26, MARGIN, y + 8), "a")
     if mobile:
-        s.fill(PIXEL.path("COPY AS MARKDOWN FOR YOUR AGENT", s.slug, MARGIN, y + 36), "ink")
-        y += 36
+        y += 40
+        s.fill(PIXEL.path("新手 / 标准 / 严格", 28, MARGIN, y + 8), "ink")
     else:
-        s.fill(PIXEL.path("COPY AS MARKDOWN FOR YOUR AGENT", s.slug, w - MARGIN, y, "end"), "ink")
+        s.swatches(w - MARGIN - 196, y - 4)
     s.finish(y + 64)
-    write(f"wayseeker-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+    write(f"kachi-game-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 # ---------------------------------------------------------------- proof B: Kachi
@@ -415,7 +401,7 @@ def kachi(theme, mobile=False):
     )
     w = 800 if mobile else 1600
     s = Sheet(w, 0, theme, "Kachi — rally / selloff", desc)
-    top = slug(s, "PLATE B · KACHI", "FIRST PAIR · OPPOSITES")
+    top = slug(s, "PLATE A · KACHI", "FIRST PAIR · OPPOSITES")
     if mobile:
         size = (w - 2 * MARGIN) / PAIR.width("selloff", 1)
         base = top + 20 + size * 0.74
@@ -563,10 +549,10 @@ def main():
     for theme in THEMES:
         for mobile in (False, True):
             masthead(theme, mobile)
-            wayseeker(theme, mobile)
             kachi(theme, mobile)
-            screens("wayseeker", "wayseeker.vercel.app", theme, mobile)
+            kachi_game(theme, mobile)
             screens("kachi", "kachi-game.vercel.app", theme, mobile)
+            screens("kachi-game", "cookabc/kachi-game", theme, mobile)
     summary = {p.name: p.stat().st_size for p in sorted(OUT.iterdir())}
     print(json.dumps(summary, indent=1))
 

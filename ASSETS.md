@@ -8,7 +8,9 @@ phone, light and dark.
 
 ```bash
 npm install && npx playwright install chromium   # once
-node tools/capture.mjs                            # live sites → .capture/
+# Kachi is captured live; Kachi 交易街 needs its built offline game:
+#   cd <cookabc/kachi-game checkout> && npm ci && npm run build
+KACHI_GAME_URL=file:///abs/path/to/kachi-game/exports/kachi-investor.html node tools/capture.mjs
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 npm run render                                   # .capture/ → assets/proof-20261216/
 ```
@@ -18,14 +20,16 @@ matches the code.
 
 ## Source material
 
-- `*-proof-*.svg`: typeset sheets. Every word on them comes from the products.
-  Kachi uses the rally / selloff concept and trick from
-  `content/packs/t1-finance-news/en-US/course.json`, plus pairs and counts
-  from all eight packs. Wayseeker uses prescription 3u1xmp, copied from the live
-  site's Markdown export.
-- `*-screens-*.png`: unretouched captures of the live sites, made by
-  `tools/capture.mjs` at 1440 px (desktop) and 390 px (phone). They are scaled
-  and framed, never redrawn.
+- `*-proof-*.svg`: typeset sheets. Every word on them comes from the public
+  products. Kachi uses the rally / selloff concept and trick from
+  `content/packs/t1-finance-news/en-US/course.json`, plus pairs and counts from
+  all eight packs. Kachi 交易街 uses the `route` stops in
+  `games/kachi-investor/game/i18n/zh-CN.json`, the ticket/risk rules in
+  `KACHI.md` and `ga-kernel.js`.
+- `*-screens-*.png`: unretouched captures, made by `tools/capture.mjs` at
+  1440 px (desktop) and 390 px (phone). Kachi is captured from the live site;
+  Kachi 交易街 is captured from its built offline export (`KACHI_GAME_URL`).
+  They are scaled and framed, never redrawn.
 - `masthead-*.svg`: the name sheet, with the profile's only animation.
 
 ## Rules

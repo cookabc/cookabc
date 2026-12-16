@@ -4,12 +4,12 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
-  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register. Two tools for telling things apart.">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register. Two ways to learn finance by doing.">
 </picture>
 
-Hi, I’m **cookabc**. I make small tools that help you tell things apart: a word from its twin, a habit from the tool that replaces it.
+Hi, I’m **cookabc**. I make small things for learning finance by doing: Kachi pairs the finance-English words people mix up, and Kachi 交易街 turns investing decisions into a six-stop game.
 
-[Kachi](#kachi) · [Wayseeker](#wayseeker)
+[Kachi](#kachi) · [Kachi 交易街](#kachi-game)
 
 <a name="kachi"></a>
 
@@ -39,38 +39,38 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 </picture>
 </a>
 
-<a name="wayseeker"></a>
+<a name="kachi-game"></a>
 
-## Wayseeker
+## Kachi 交易街
 
-**What are you settling for?** A cabinet of 29 design and code tools, each filed beside the habit it replaces — with an honest caution on the label. Pick one drawer per stage and it writes you a five-line prescription to hand to your agent as Markdown.
+**Six stops, three tickets at every one.** An original, fictional investing game played with $10,000 of virtual money: split it into pockets, read limit orders and earnings, buy a call option and ride a leverage coaster — then keep your wallet above the risk line. Each stop hands you a receipt and a stamp; the night market, post-office letters and stamp album sit alongside the six commissions. No account, no real money, no investment advice.
 
-**[Open the cabinet →](https://wayseeker.vercel.app/)** · [Source](https://github.com/cookabc/wayseeker)
+**[Kachi 交易街 on GitHub →](https://github.com/cookabc/kachi-game)**
 
-<a href="https://wayseeker.vercel.app/?plan=3u1xmp">
+<a href="https://github.com/cookabc/kachi-game">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-dark.svg">
-  <img src="assets/proof-20261216/wayseeker-proof-light.svg" width="1600" alt="Wayseeker prescription No. 3u1xmp: five struck-out habits, each replaced by a tool — Neal.fun, Impeccable, 60fps, Mobbin, Magic Slide.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-dark.svg">
+  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街: Play the street. Six stops with three tickets each: 1. Allocation (分配资金) — Broad ETF, single stock, cash; 2. Limit orders (限价下单) — Limit, market, wait; 3. Earnings (财报估值) — Profit, EPS and P/E; 4. Option expiry (期权到期) — Call option and break-even; 5. Leverage (杠杆压力) — Margin, liquidation line and the coaster; 6. Wallet safety (钱包安全) — Six stamps and the risk line. Standard tier: six stamps, 70 points, $7,000 risk line. Night market, leverage coaster and post-office letters.">
 </picture>
 </a>
 
-Five columns follow the work: find a direction → build a visual language → make it move → study the real thing → finish and share. Every label says when to use the tool, what it replaces and what to watch for. Bilingual, in English and 中文.
+Six stops along a fictional street · three tickets per stop, a receipt and a stamp for every commission · night market, leverage coaster and post-office letters · Chinese interface, offline build in the repository.
 
-<a href="https://wayseeker.vercel.app/">
+<a href="https://github.com/cookabc/kachi-game">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-dark.png">
-  <img src="assets/proof-20261216/wayseeker-screens-light.png" width="1600" alt="Live captures of Wayseeker: the habit field beside the dispensed label for Timing on desktop, and the habit field on a phone.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-screens-dark.png">
+  <img src="assets/proof-20261216/kachi-game-screens-light.png" width="1600" alt="Kachi 交易街 captures: station 1 on desktop with the wide ETF, single-stock and cash tickets and Azhi the owl, and the opening sheet on a phone with practice, standard and strict tiers.">
 </picture>
 </a>
 
 <details>
 <summary>About these sheets</summary>
 
-Each sheet is printed in two inks, like a risograph proof: blue for what to keep, red for what to strike. Every word on them comes from the live products — Kachi’s rally / selloff card, and Wayseeker’s [prescription No. 3u1xmp](https://wayseeker.vercel.app/?plan=3u1xmp). The screens are unretouched captures of the live sites, taken on 16 December 2026 at 1440 px and 390 px wide. Counts are from each repository on that date.
+Each sheet is printed in two inks, like a risograph proof: blue for what you learn and keep, red for the risk line and what catches you out. Every word on them comes from the public products — Kachi’s rally / selloff card and counts from cookabc/Kachi, and the six-stop route and rules from cookabc/kachi-game. The screens are unretouched captures of the live Kachi site and the built Kachi 交易街 game, taken on 16 December 2026 at 1440 px and 390 px wide.
 
 </details>
 

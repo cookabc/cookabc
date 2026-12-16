@@ -4,12 +4,12 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
-  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版。两件帮你分清事物的小工具。">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版。两件边做边学的财经小工具。">
 </picture>
 
-你好，我是 **cookabc**。我做帮人「分清」的小工具：分清一个词和它的双胞胎，分清一个将就的习惯和能替代它的工具。
+你好，我是 **cookabc**。我做边做边学的财经小工具：Kachi 把容易搞混的财经英语词成对来教，Kachi 交易街把投资抉择变成六站小游戏。
 
-[Kachi](#kachi) · [Wayseeker](#wayseeker)
+[Kachi](#kachi) · [Kachi 交易街](#kachi-game)
 
 <a name="kachi"></a>
 
@@ -39,38 +39,38 @@
 </picture>
 </a>
 
-<a name="wayseeker"></a>
+<a name="kachi-game"></a>
 
-## Wayseeker
+## Kachi 交易街
 
-**你在将就什么？** 一只装着 29 件设计与代码工具的百子柜。每件工具都放在它所替代的那个将就旁边，标签上写明何时用、替代什么、要注意什么。每个阶段挑一格抽屉，它会为你写一张五行处方，复制成 Markdown 交给你的 Agent。
+**六站，每站三张票。** 一款原创虚构的投资交易游戏：带着一万美元虚拟资金，把钱分进几个口袋，看限价下单和财报估值，买一张看涨期权、坐一趟杠杆过山车，最后守住钱包的风险线。每站交票后拿到票据和印章；六站之外还有夜市、邮局来信和集邮册。不用账号、不用真钱，也不构成投资建议。
 
-**[打开百子柜 →](https://wayseeker.vercel.app/)** · [源码](https://github.com/cookabc/wayseeker)
+**[在 GitHub 上看 Kachi 交易街 →](https://github.com/cookabc/kachi-game)**
 
-<a href="https://wayseeker.vercel.app/?plan=3u1xmp">
+<a href="https://github.com/cookabc/kachi-game">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-dark.svg">
-  <img src="assets/proof-20261216/wayseeker-proof-light.svg" width="1600" alt="Wayseeker 第 3u1xmp 号处方：五个被划掉的将就，各由一件工具替代：Neal.fun、Impeccable、60fps、Mobbin、Magic Slide。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-dark.svg">
+  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街：Play the street。六站，每站三张票：1. 分配资金（Allocation）——宽基 ETF、单股、现金；2. 限价下单（Limit orders）——限价、市价、先不下单；3. 财报估值（Earnings）——利润、每股盈利和市盈率；4. 期权到期（Option expiry）——看涨期权与回本价；5. 杠杆压力（Leverage）——保证金、清算线和过山车；6. 钱包安全（Wallet safety）——六枚章与风险线。标准档：6 枚章、70 分、$7,000 风险线。夜市、杠杆过山车和邮局来信。">
 </picture>
 </a>
 
-五列跟着做事的顺序走：找方向 → 建立视觉语言 → 让界面动起来 → 研究真实产品 → 完成并交付。每张标签都写明何时用、替代什么、要注意什么。中英双语。
+六站虚构街道 · 每站三张票，完成委托拿到票据和一枚章 · 夜市、杠杆过山车和邮局来信 · 中文界面，仓库内含离线版。
 
-<a href="https://wayseeker.vercel.app/">
+<a href="https://github.com/cookabc/kachi-game">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-dark.png">
-  <img src="assets/proof-20261216/wayseeker-screens-light.png" width="1600" alt="Wayseeker 线上实拍：桌面端的将就列表与 Timing 的抽屉标签，以及手机上的将就列表。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-screens-dark.png">
+  <img src="assets/proof-20261216/kachi-game-screens-light.png" width="1600" alt="Kachi 交易街实拍：桌面端第 1 站，宽基 ETF、单股和现金三张票，旁边是阿知；手机端开场页，新手、标准、严格三档。">
 </picture>
 </a>
 
 <details>
 <summary>关于这几张版样</summary>
 
-每张版样都只用两种油墨，像一张孔版印刷的打样：蓝色印要留下的，红色印要划掉的。版上的每个词都来自线上产品：Kachi 的 rally / selloff 卡片，和 Wayseeker 的[第 3u1xmp 号处方](https://wayseeker.vercel.app/?plan=3u1xmp)。版样上的英文与产品界面保持一致。截图是 2026-12-16 在 1440 px 和 390 px 宽度下拍摄的线上实拍，没有修图；数字取自各仓库当天的版本。
+每张版样都只用两种油墨，像一张孔版印刷的打样：蓝色印学到手、能留下的，红色印风险线和会让你失手的地方。版上的每个词都来自公开产品：Kachi 的 rally / selloff 卡片与 cookabc/Kachi 的课程数字，和 cookabc/kachi-game 的六站路线与规则。截图是 2026-12-16 在 1440 px 和 390 px 宽度下拍摄的线上实拍与构建版实拍，没有修图；数字取自各仓库当天的版本。
 
 </details>
 
