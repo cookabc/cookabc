@@ -1,10 +1,10 @@
 [English](README.md) · **简体中文**
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/masthead-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/masthead-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/masthead-dark.svg">
-  <img src="assets/proof-20261101/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版。两件帮你分清事物的小工具。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版。两件帮你分清事物的小工具。">
 </picture>
 
 你好，我是 **cookabc**。我做帮人「分清」的小工具：分清一个词和它的双胞胎，分清一个将就的习惯和能替代它的工具。
@@ -21,10 +21,10 @@
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-dark.svg">
-  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门：rally 是买盘把价格推高，selloff 是卖盘把价格砸低。更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。8 个内容包、281 个条目（244 个不同词义）、167 组词对、159 节课、2,032 道题。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-dark.svg">
+  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门：rally 是买盘把价格推高，selloff 是卖盘把价格砸低。更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。8 个内容包、281 个条目（244 个不同词义）、167 组词对、159 节课、2,032 道题。">
 </picture>
 </a>
 
@@ -32,10 +32,10 @@
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-screens-dark.png">
-  <img src="assets/proof-20261101/kachi-screens-light.png" width="1600" alt="Kachi 线上实拍：桌面端首页上的下一组词对 rally / selloff，以及手机上的双胞胎教学卡。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-screens-dark.png">
+  <img src="assets/proof-20261216/kachi-screens-light.png" width="1600" alt="Kachi 线上实拍：桌面端首页上的下一组词对 rally / selloff，以及手机上的双胞胎教学卡。">
 </picture>
 </a>
 
@@ -49,10 +49,10 @@
 
 <a href="https://wayseeker.vercel.app/?plan=3u1xmp">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/wayseeker-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-proof-dark.svg">
-  <img src="assets/proof-20261101/wayseeker-proof-light.svg" width="1600" alt="Wayseeker 第 3u1xmp 号处方：五个被划掉的将就，各由一件工具替代：Neal.fun、Impeccable、60fps、Mobbin、Magic Slide。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-dark.svg">
+  <img src="assets/proof-20261216/wayseeker-proof-light.svg" width="1600" alt="Wayseeker 第 3u1xmp 号处方：五个被划掉的将就，各由一件工具替代：Neal.fun、Impeccable、60fps、Mobbin、Magic Slide。">
 </picture>
 </a>
 
@@ -60,10 +60,10 @@
 
 <a href="https://wayseeker.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/wayseeker-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-screens-dark.png">
-  <img src="assets/proof-20261101/wayseeker-screens-light.png" width="1600" alt="Wayseeker 线上实拍：桌面端的将就列表与 Timing 的抽屉标签，以及手机上的将就列表。">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-dark.png">
+  <img src="assets/proof-20261216/wayseeker-screens-light.png" width="1600" alt="Wayseeker 线上实拍：桌面端的将就列表与 Timing 的抽屉标签，以及手机上的将就列表。">
 </picture>
 </a>
 

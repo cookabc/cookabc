@@ -21,7 +21,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "assets" / "proof-20261101"
+OUT = ROOT / "assets" / "proof-20261216"
 CAPTURE = ROOT / ".capture"
 FONTS = ROOT / "tools" / "fonts"
 PIXEL_FONT = ROOT / "assets" / "ark-pixel-12px-proportional-latin.woff2"

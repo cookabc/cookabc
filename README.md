@@ -1,10 +1,10 @@
 **English** · [简体中文](README.zh-CN.md)
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/masthead-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/masthead-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/masthead-dark.svg">
-  <img src="assets/proof-20261101/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register. Two tools for telling things apart.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register. Two tools for telling things apart.">
 </picture>
 
 Hi, I’m **cookabc**. I make small tools that help you tell things apart: a word from its twin, a habit from the tool that replaces it.
@@ -21,10 +21,10 @@ Hi, I’m **cookabc**. I make small tools that help you tell things apart: a wor
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-proof-dark.svg">
-  <img src="assets/proof-20261101/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick: a rally is buyers pushing prices up; a selloff is sellers pushing them down. More pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-dark.svg">
+  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick: a rally is buyers pushing prices up; a selloff is sellers pushing them down. More pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts.">
 </picture>
 </a>
 
@@ -32,10 +32,10 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/kachi-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/kachi-screens-dark.png">
-  <img src="assets/proof-20261101/kachi-screens-light.png" width="1600" alt="Live captures of Kachi: the desktop home with the next pair, rally / selloff, and the twin teach card on a phone.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-screens-dark.png">
+  <img src="assets/proof-20261216/kachi-screens-light.png" width="1600" alt="Live captures of Kachi: the desktop home with the next pair, rally / selloff, and the twin teach card on a phone.">
 </picture>
 </a>
 
@@ -49,10 +49,10 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 
 <a href="https://wayseeker.vercel.app/?plan=3u1xmp">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-proof-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/wayseeker-proof-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-proof-dark.svg">
-  <img src="assets/proof-20261101/wayseeker-proof-light.svg" width="1600" alt="Wayseeker prescription No. 3u1xmp: five struck-out habits, each replaced by a tool — Neal.fun, Impeccable, 60fps, Mobbin, Magic Slide.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-proof-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-proof-dark.svg">
+  <img src="assets/proof-20261216/wayseeker-proof-light.svg" width="1600" alt="Wayseeker prescription No. 3u1xmp: five struck-out habits, each replaced by a tool — Neal.fun, Impeccable, 60fps, Mobbin, Magic Slide.">
 </picture>
 </a>
 
@@ -60,10 +60,10 @@ Five columns follow the work: find a direction → build a visual language → m
 
 <a href="https://wayseeker.vercel.app/">
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-screens-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="assets/proof-20261101/wayseeker-screens-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261101/wayseeker-screens-dark.png">
-  <img src="assets/proof-20261101/wayseeker-screens-light.png" width="1600" alt="Live captures of Wayseeker: the habit field beside the dispensed label for Timing on desktop, and the habit field on a phone.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261216/wayseeker-screens-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/wayseeker-screens-dark.png">
+  <img src="assets/proof-20261216/wayseeker-screens-light.png" width="1600" alt="Live captures of Wayseeker: the habit field beside the dispensed label for Timing on desktop, and the habit field on a phone.">
 </picture>
 </a>
 

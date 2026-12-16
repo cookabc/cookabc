@@ -1,7 +1,7 @@
 # Profile artwork
 
 `README.md` and `README.zh-CN.md` are the published GitHub profile. Every image
-they show lives under `assets/proof-20261101/`, in four editions: desktop and
+they show lives under `assets/proof-20261216/`, in four editions: desktop and
 phone, light and dark.
 
 ## Rebuilding
@@ -10,7 +10,7 @@ phone, light and dark.
 npm install && npx playwright install chromium   # once
 node tools/capture.mjs                            # live sites → .capture/
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
-npm run render                                   # .capture/ → assets/proof-20261101/
+npm run render                                   # .capture/ → assets/proof-20261216/
 ```
 
 `render.py` deletes and rewrites the whole artwork folder, so a run always
