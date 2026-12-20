@@ -202,6 +202,151 @@ class Sheet:
         self.h = round(bottom)
         self.crops()
 
+    def paper_grain(self):
+        """A fine stochastic tooth, printed in both inks at low opacity.
+
+        It stays inside the two-ink palette: every mark is plate A or B,
+        only the amount of paper showing through changes. Kept tiny and
+        deterministic so the SVGs stay diffable and light.
+        """
+        marks = [
+            (4.2, 5.1, 0.9, "a", 0.12),
+            (13.8, 2.4, 0.6, "b", 0.10),
+            (21.5, 8.2, 1.0, "a", 0.10),
+            (31.0, 4.6, 0.7, "b", 0.12),
+            (38.4, 10.5, 0.8, "a", 0.09),
+            (8.6, 16.8, 0.7, "b", 0.10),
+            (17.2, 21.4, 1.1, "a", 0.11),
+            (27.8, 17.0, 0.6, "a", 0.09),
+            (35.2, 24.2, 0.9, "b", 0.11),
+            (3.0, 28.4, 0.8, "a", 0.10),
+            (11.4, 34.2, 0.6, "b", 0.09),
+            (22.4, 30.1, 0.7, "a", 0.12),
+            (30.6, 35.8, 0.8, "b", 0.10),
+            (40.2, 30.6, 0.6, "a", 0.09),
+            (15.0, 12.6, 0.5, "a", 0.08),
+            (29.0, 28.0, 0.5, "b", 0.08),
+        ]
+        dots = "".join(
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{self.t[ink]}" opacity="{o}"/>'
+            for x, y, r, ink, o in marks
+        )
+        return (
+            f'<defs><pattern id="paper-grain" width="42" height="42" '
+            f'patternUnits="userSpaceOnUse">{dots}</pattern></defs>\n'
+            f'<rect width="{self.w}" height="{self.h}" fill="url(#paper-grain)"/>\n'
+        )
+
+    def halftone_wedge(self, x, y, cols, rows, cell, ink="a", corner="tr", max_r=3.0):
+        """A halftone fade built from real dots, like a rolled print test."""
+        dots = []
+        for c in range(cols):
+            for r in range(rows):
+                fx = 1 - c / max(cols - 1, 1)
+                fy = 1 - r / max(rows - 1, 1)
+                if corner == "br":
+                    fx, fy = 1 - fx, 1 - fy
+                rad = max_r * (fx * fy) ** 0.55
+                if rad < 0.45:
+                    continue
+                cx = x + c * cell + (cell / 2 if r % 2 else 0)
+                cy = y + r * cell
+                dots.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.2f}"/>')
+        if dots:
+            self.add(
+                f'<g fill="{self.t[ink]}" opacity="0.62">' + "".join(dots) + "</g>"
+            )
+
+    def trend(self, x, y, w, h, up=True, ink="a", width=5, step=0.1):
+        """A hand-plotted price romp: enough zigzag to read as a market, not a vector toy."""
+        climb = [(0.0, 0.80), (0.10, 0.65), (0.17, 0.71), (0.28, 0.48),
+                 (0.36, 0.55), (0.48, 0.36), (0.57, 0.43), (0.68, 0.25),
+                 (0.76, 0.32), (0.87, 0.14), (0.95, 0.18), (1.0, 0.04)]
+        fall = [(p, round(1 - q, 4)) for p, q in climb]
+        pts = climb if up else fall
+        d = " ".join(
+            ("M" if i == 0 else "L") + f"{x + px * w:.1f} {y + py * h:.1f}"
+            for i, (px, py) in enumerate(pts)
+        )
+        self.add(
+            f'<path d="{d}" fill="none" stroke="{self.t[ink]}" stroke-width="{width}" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+        ex, ey = x + pts[-1][0] * w, y + pts[-1][1] * h
+        if up:
+            self.add(
+                f'<path d="M{ex - width * 3.2:.1f} {ey + width * 0.4:.1f}'
+                f'L{ex:.1f} {ey:.1f}L{ex - width * 0.4:.1f} {ey + width * 3.2:.1f}" '
+                f'fill="none" stroke="{self.t[ink]}" stroke-width="{width}" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        else:
+            self.add(
+                f'<path d="M{ex - width * 3.2:.1f} {ey - width * 0.4:.1f}'
+                f'L{ex:.1f} {ey:.1f}L{ex - width * 0.4:.1f} {ey - width * 3.2:.1f}" '
+                f'fill="none" stroke="{self.t[ink]}" stroke-width="{width}" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        return pts
+
+    def trend_plot(self, x, y, w, h, mobile=False):
+        """Crossing blue-up / red-down market lines with sparse riso halftone and overprint reticle."""
+        # Sparse two-ink riso halftone bands tucked in opposite corners
+        step = 18 if not mobile else 16
+        dots_a, dots_b = [], []
+        cols = int(w // step)
+        rows = int(h // step)
+        for c in range(cols + 1):
+            fx = c / max(cols, 1)
+            for r in range(rows + 1):
+                fy = r / max(rows, 1)
+                cx = x + c * step + (step * 0.5 if r % 2 else 0)
+                cy = y + r * step
+                if cx > x + w:
+                    continue
+                # Blue dots sit beneath the rising half (right & lower-right)
+                if fx > 0.34 and fy > (0.95 - fx * 0.85):
+                    rad = 1.6 * min(1.0, (fx - 0.32) * 1.4)
+                    if rad >= 0.5:
+                        dots_a.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.2f}"/>')
+                # Red dots sit above the falling half (left & lower-right tail)
+                if fx < 0.62 and fy < (0.18 + fx * 0.72):
+                    rad = 1.5 * min(1.0, (0.66 - fx) * 1.4)
+                    if rad >= 0.5:
+                        dots_b.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.2f}"/>')
+        if dots_a:
+            self.add(f'<g fill="{self.t["a"]}" opacity="0.22">{"".join(dots_a)}</g>')
+        if dots_b:
+            self.add(f'<g fill="{self.t["b"]}" opacity="0.22">{"".join(dots_b)}</g>')
+        # Midline baseline
+        self.rule(x, y + h * 0.5, x + w, y + h * 0.5, ink="rule", width=1, extra=' stroke-dasharray="2 6" opacity="0.55"')
+        stroke_w = 5 if not mobile else 4.5
+        self.trend(x, y, w, h, up=True, ink="a", width=stroke_w)
+        self.trend(x, y, w, h, up=False, ink="b", width=stroke_w)
+        # Overprint reticle where the two lines cross (~26% across, midpoint)
+        kx, ky = x + w * 0.27, y + h * 0.5
+        self.target(kx, ky, r=9)
+        # Clear printed labels at the right end of each line
+        lbl_size = 18 if not mobile else 20
+        self.fill(PIXEL.path("BUYERS UP", lbl_size, x + w - 28, y + 6, "end"), "a")
+        self.fill(PIXEL.path("SELLERS DOWN", lbl_size, x + w - 28, y + h + 8, "end"), "b")
+
+    def press_ruler(self, x1, x2, y):
+        """A fine printer's trim gauge along the slug rule."""
+        ticks = []
+        step = 16
+        i = 0
+        cx = x1
+        while cx <= x2 + 0.1:
+            th = 9 if i % 5 == 0 else 4.5
+            ticks.append(f"M{cx:.1f} {y:.1f}v{th:.1f}")
+            cx += step
+            i += 1
+        self.add(
+            f'<path d="{"".join(ticks)}" stroke="{self.t["rule"]}" stroke-width="1" '
+            f'fill="none" opacity="0.48"/>'
+        )
+
     def svg(self):
         style = "".join(self.style)
         return (
@@ -210,6 +355,7 @@ class Sheet:
             f'<title id="title">{self.title}</title><desc id="desc">{self.desc}</desc>\n'
             + (f"<style>{style}</style>\n" if style else "")
             + f'<rect width="{self.w}" height="{self.h}" fill="{self.t["paper"]}"/>\n'
+            + self.paper_grain()
             + "\n".join(self.body)
             + "\n</svg>\n"
         )
@@ -224,10 +370,10 @@ def write(name, markup):
 # The one animated moment: the two plates arrive from opposite sides and land
 # a hair out of register. Reduced motion shows the landed state.
 MOTION = (
-    ".plate{animation:register 1.8s cubic-bezier(.16,1,.3,1) .25s both}"
+    ".plate{animation:register 2s cubic-bezier(.16,1,.3,1) .22s both}"
     ".plate-b{animation-name:register-b}"
-    "@keyframes register{from{transform:translate(-26px,-12px)}to{transform:translate(0,0)}}"
-    "@keyframes register-b{from{transform:translate(26px,12px)}to{transform:translate(0,0)}}"
+    "@keyframes register{from{transform:translate(-42px,-16px) rotate(-.8deg)}to{transform:translate(0,0) rotate(0)}}"
+    "@keyframes register-b{from{transform:translate(42px,16px) rotate(.8deg)}to{transform:translate(0,0) rotate(0)}}"
     "@media (prefers-reduced-motion:reduce){.plate,.plate-b{animation:none}}"
 )
 
@@ -254,6 +400,28 @@ def two_plates(s, d, offset=3, animate=False):
         s.add(f'<path d="{d}" fill="{s.t["ab"]}"/>')
 
 
+def colophon(s, y, items, mobile=False):
+    """Three ruled columns of printer's notes at the foot of a sheet."""
+    s.rule(MARGIN, y, s.w - MARGIN, y, ink="ink", width=1.5)
+    if mobile:
+        row = y + 44
+        for i, (kicker, line) in enumerate(items):
+            s.fill(PIXEL.path(kicker, 22, MARGIN, row), "b" if i % 2 else "a")
+            row += 32
+            s.fill(LABEL.path(line, 26, MARGIN, row), "ink")
+            row += 48
+        return row - 24
+    n = len(items)
+    col_w = (s.w - 2 * MARGIN) / n
+    for i, (kicker, line) in enumerate(items):
+        x = MARGIN + i * col_w
+        if i:
+            s.rule(x - 20, y + 18, x - 20, y + 90, width=1)
+        s.fill(PIXEL.path(kicker, 22, x, y + 42), "b" if i == 1 else "a")
+        s.fill(LABEL.path(line, 25, x, y + 84), "ink")
+    return y + 92
+
+
 def masthead(theme, mobile=False):
     w = 800 if mobile else 1600
     s = Sheet(
@@ -263,31 +431,39 @@ def masthead(theme, mobile=False):
         "cookabc — two ways to learn finance by doing",
         "The name cookabc printed in two inks, blue and red, a few pixels out of register so the "
         "overprint shows. On load the two plates slide in from opposite sides and land almost "
-        "together. Beneath: two ways to learn finance by doing.",
+        "together. Beneath: two ways to learn finance by doing, and the two products it names.",
     )
     s.style.append(MOTION)
     if mobile:
-        top = slug(s, "TWO-PLATE PROOF", "2026·11")
+        top = slug(s, "TWO-PLATE PROOF", "2026·12")
     else:
         top = slug(s, "COOKABC · TWO-PLATE PROOF", None)
         s.swatches(w - MARGIN - 196, 74)
+    s.press_ruler(MARGIN, w - MARGIN, top)
     size = (w - 2 * MARGIN) / DISPLAY.width("cookabc", 1)
     baseline = top + 30 + size * 0.74
     two_plates(s, DISPLAY.path("cookabc", size, MARGIN, baseline), offset=4 if not mobile else 3, animate=True)
-    y = baseline + (52 if not mobile else 44)
+    y = baseline + (54 if not mobile else 44)
     s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
     if mobile:
         s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE", 36, MARGIN, y + 60), "ink")
         s.fill(LABEL.path("BY DOING.", 36, MARGIN, y + 104), "ink")
         s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, MARGIN, y + 158), "a")
-        s.target(w - MARGIN - 18, y + 96)
-        bottom = y + 220
+        s.target(w - MARGIN - 20, y + 88)
+        bottom = colophon(s, y + 198, [
+            ("01 · KACHI", "FINANCE ENGLISH IN PAIRS"),
+            ("02 · KACHI 交易街", "SIX STOPS · PLAYED FOR STAMPS"),
+        ], mobile=True)
     else:
-        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE BY DOING.", 40, MARGIN, y + 64), "ink")
-        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, w - MARGIN - 70, y + 58, "end"), "a")
-        s.target(w - MARGIN - 18, y + 50)
-        bottom = y + 130
-    s.finish(bottom)
+        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE BY DOING.", 44, MARGIN, y + 70), "ink")
+        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, w - MARGIN - 86, y + 66, "end"), "a")
+        s.target(w - MARGIN - 20, y + 56)
+        bottom = colophon(s, y + 126, [
+            ("01 · KACHI", "FINANCE ENGLISH IN CONFUSION PAIRS"),
+            ("02 · KACHI 交易街", "SIX STOPS · $10,000 IN VIRTUAL MONEY"),
+            ("THE PRESS", "TWO INKS · ONE SHEET · NO THIRD"),
+        ])
+    s.finish(bottom + (42 if not mobile else 36))
     write(f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
@@ -303,9 +479,52 @@ KACHI_GAME_STOPS = [
 ]
 
 
-def code_disc(s, x, y, label, r=21, ink="ink"):
-    s.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{s.t[ink]}" stroke-width="1.8"/>')
-    s.fill(LABEL.path(label, r * 1.1, x, y + r * 0.4, "middle"), ink)
+def route_node(s, x, y, label, r=21):
+    """A route stop: paper-filled disc so the route line never crosses the numeral."""
+    s.add(
+        f'<circle cx="{x}" cy="{y}" r="{r}" fill="{s.t["paper"]}" '
+        f'stroke="{s.t["a"]}" stroke-width="2.6"/>'
+    )
+    s.fill(PIXEL.path(label, r * 1.05, x, y + r * 0.38, "middle"), "a")
+
+
+def register_stamp(s, x, y, n, r=18):
+    """A stamp collected at a stop: two rings slightly out of register."""
+    for ink, dx, dy in (("a", -1.1, -0.7), ("b", 1.1, 0.7)):
+        s.add(
+            f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{r}" fill="none" '
+            f'stroke="{s.t[ink]}" stroke-width="1.7" style="mix-blend-mode:{s.t["blend"]}"/>'
+        )
+    s.fill(PIXEL.path(str(n), r * 0.95, x, y + r * 0.36, "middle"), "ink")
+
+
+def coaster(s, x, y, w, h, risk_y, label=True):
+    """The leverage coaster: the line rides up, tips over and meets the red risk line."""
+    pts = [(0.0, 0.86), (0.12, 0.68), (0.2, 0.74), (0.3, 0.44), (0.38, 0.52),
+           (0.48, 0.12), (0.56, 0.24), (0.64, 0.08), (0.72, 0.58), (0.8, 0.46),
+           (0.9, 0.84), (1.0, 0.90)]
+    d = " ".join(
+        ("M" if i == 0 else "L") + f"{x + px * w:.1f} {y + py * h:.1f}"
+        for i, (px, py) in enumerate(pts)
+    )
+    s.add(
+        f'<path d="M{x:.1f} {risk_y:.1f}H{x + w:.1f}" fill="none" stroke="{s.t["b"]}" '
+        f'stroke-width="2" stroke-dasharray="9 7"/>'
+    )
+    s.add(
+        f'<path d="{d}" fill="none" stroke="{s.t["a"]}" stroke-width="4.2" '
+        f'stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    if label:
+        s.fill(PIXEL.path("LEVERAGE COASTER", 19, x, y - 10), "a")
+        tag = "RISK LINE"
+        tw = PIXEL.width(tag, 19)
+        tx = x + w - tw
+        s.add(
+            f'<rect x="{tx - 5:.1f}" y="{risk_y - 25:.1f}" width="{tw + 10:.1f}" height="24" '
+            f'fill="{s.t["paper"]}"/>'
+        )
+        s.fill(PIXEL.path(tag, 19, tx, risk_y - 8), "b")
 
 
 def kachi_game(theme, mobile=False):
@@ -318,53 +537,150 @@ def kachi_game(theme, mobile=False):
     w = 800 if mobile else 1600
     s = Sheet(w, 0, theme, "Kachi 交易街 — play the street", desc)
     top = slug(s, "PLATE B · KACHI 交易街", None if mobile else "SIX STOPS · $10,000")
-    s.fill(PIXEL.path("Kachi 交易街 · 六站投资冒险", s.slug, MARGIN, top + 48), "a")
+    s.fill(PIXEL.path("Kachi 交易街 · 六站投资冒险", 28, MARGIN, top + 52), "a")
     if mobile:
         size = (w - 2 * MARGIN) / DISPLAY.width("PLAY THE", 1)
-        y = top + 58 + size * 0.74
+        y = top + 70 + size * 0.74
         two_plates(s, DISPLAY.path("PLAY THE", size, MARGIN, y), 2)
-        y += size * 0.9
+        y += size * 0.86
         two_plates(s, DISPLAY.path("STREET.", size, MARGIN, y), 2)
     else:
         size = (w - 2 * MARGIN) / DISPLAY.width("PLAY THE STREET.", 1)
-        y = top + 66 + size * 0.74
+        y = top + 70 + size * 0.74
         two_plates(s, DISPLAY.path("PLAY THE STREET.", size, MARGIN, y), 3)
     y += size * 0.25 + 30
     s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
-    y += 26
-    for n, en, zh, note in KACHI_GAME_STOPS:
-        row = y
-        if mobile:
-            code_disc(s, MARGIN + 19, row + 28, n, r=18, ink="a")
-            x = MARGIN + 52
-            s.fill(PIXEL.path(zh, 32, x, row + 38), "ink")
-            s.fill(LABEL.path(en, 24, x + PIXEL.width(zh, 32) + 16, row + 36), "a")
-            y = row + 72
-            for line in TEXT.wrap(note, 28, w - MARGIN - x):
-                s.fill(TEXT.path(line, 28, x, y), "ink")
-                y += 34
-            y += 2
-        else:
-            code_disc(s, MARGIN + 21, row + 34, n, r=20, ink="a")
-            x = MARGIN + 60
-            s.fill(PIXEL.path(zh, 34, x, row + 46), "ink")
-            s.fill(LABEL.path(en, 28, x + PIXEL.width(zh, 34) + 26, row + 45), "ink")
-            s.fill(TEXT.path(note, 27, w - MARGIN, row + 44, "end"), "ink")
-            y = row + 76
-        s.rule(MARGIN, y, w - MARGIN, y, width=1, extra=' stroke-dasharray="3 6"')
-        y += 10
-    y += 30
-    s.fill(PIXEL.path("每站三张票 · 一张票据 · 一枚章 · 只用虚拟资金", 30, MARGIN, y + 8), "ink")
-    y += 46
-    s.fill(LABEL.path("STANDARD TIER · SIX STAMPS · 70 POINTS · $7,000 RISK LINE", 26, MARGIN, y + 8), "b")
-    y += 40
-    s.fill(LABEL.path("NIGHT MARKET · LEVERAGE COASTER · POST OFFICE LETTERS", 26, MARGIN, y + 8), "a")
+    body = y + 40
+
     if mobile:
-        y += 40
-        s.fill(PIXEL.path("新手 / 标准 / 严格", 28, MARGIN, y + 8), "ink")
+        # The route runs down the left; the notes wrap under each stop's names.
+        route_x = MARGIN + 22
+        x_text = MARGIN + 58
+        geoms = []
+        ry = body
+        for n, en, zh, note in KACHI_GAME_STOPS:
+            lines = TEXT.wrap(note, 27, w - MARGIN - x_text)
+            h = 78 + (len(lines) - 1) * 32 + 10
+            geoms.append((n, en, zh, lines, ry, ry + 28, h))
+            ry += h
+        s.rule(route_x, geoms[0][5], route_x, geoms[-1][5], ink="a", width=2.4)
+        for n, en, zh, lines, row, cy, h in geoms:
+            route_node(s, route_x, cy, n, r=18)
+            s.fill(PIXEL.path(zh, 32, x_text, row + 38), "ink")
+            s.fill(LABEL.path(en, 23, x_text + PIXEL.width(zh, 32) + 16, row + 36), "a")
+            ty = row + 78
+            for line in lines:
+                s.fill(TEXT.path(line, 27, x_text, ty), "ink")
+                ty += 32
+            s.rule(MARGIN, row + h - 10, w - MARGIN, row + h - 10, width=1, extra=' stroke-dasharray="3 6"')
+        route_end = ry - 6
+
+        box_top = route_end + 18
+        box_x, box_w = MARGIN, w - 2 * MARGIN
+        s.rule(box_x, box_top, box_x + box_w, box_top, ink="ink", width=1.5)
+        inner = box_x + 20
+        s.fill(PIXEL.path("PLAY MONEY", 21, inner, box_top + 40), "a")
+        s.fill(PAIR.path("$10,000", 48, inner, box_top + 96), "ink")
+        s.fill(PIXEL.path("只用虚拟资金", 24, inner, box_top + 132), "ink")
+        rows = [
+            ("EVERY STOP", "three tickets", "ink"),
+            ("STANDARD", "six stamps · 70 points", "ink"),
+            ("RISK LINE", "$7,000", "b"),
+        ]
+        ry2 = box_top + 170
+        for k, v, ink in rows:
+            s.fill(LABEL.path(k, 21, inner, ry2), "ink")
+            s.fill(TEXT.path(v, 23, inner + 160, ry2), ink)
+            ry2 += 30
+        # Coaster + stamps in the right half.
+        cx0 = inner + 342
+        coaster(s, cx0, box_top + 76, box_w - 382, 78, box_top + 130)
+        for i in range(6):
+            register_stamp(s, cx0 + 18 + i * 46, box_top + 250, i + 1, r=16)
+        body_end = box_top + 294
     else:
-        s.swatches(w - MARGIN - 196, y - 4)
-    s.finish(y + 64)
+        # Left: the six-stop route. Right: a play-money ledger with coaster & stamps.
+        left_end = 1050
+        right_x = 1100
+        box_w = w - MARGIN - right_x
+        route_x = MARGIN + 24
+        row_h = 74
+        geoms = []
+        ry = body
+        for n, en, zh, note in KACHI_GAME_STOPS:
+            geoms.append((n, en, zh, note, ry, ry + 30))
+            ry += row_h
+        s.rule(route_x, geoms[0][5], route_x, geoms[-1][5], ink="a", width=3)
+        for n, en, zh, note, row, cy in geoms:
+            route_node(s, route_x, cy, n, r=20)
+            x_text = MARGIN + 60
+            s.fill(PIXEL.path(zh, 34, x_text, row + 38), "ink")
+            s.fill(LABEL.path(en, 27, x_text + PIXEL.width(zh, 34) + 22, row + 37), "ink")
+            s.fill(TEXT.path(note, 26, left_end, row + 36, "end"), "ink")
+            s.rule(MARGIN, row + row_h - 12, left_end, row + row_h - 12, width=1, extra=' stroke-dasharray="3 6"')
+        left_end_y = body + len(KACHI_GAME_STOPS) * row_h - 12
+
+        bt = body - 8
+        s.add(
+            f'<rect x="{right_x}" y="{bt}" width="{box_w}" height="534" fill="none" '
+            f'stroke="{s.t["ink"]}" stroke-width="1.5"/>'
+        )
+        inner = right_x + 24
+        s.fill(PIXEL.path("PLAY MONEY", 21, inner, bt + 40), "a")
+        s.fill(PAIR.path("$10,000", 58, inner, bt + 104), "ink")
+        s.fill(PIXEL.path("只用虚拟资金 · VIRTUAL MONEY", 20, inner, bt + 132), "ink")
+        s.rule(inner, bt + 150, right_x + box_w - 24, bt + 150, width=1)
+        rows = [
+            ("EVERY STOP", "three tickets · one receipt · one stamp"),
+            ("STANDARD TIER", "six stamps · 70 points"),
+            ("RISK LINE", "$7,000"),
+        ]
+        ry2 = bt + 184
+        for k, v in rows:
+            ink = "b" if k == "RISK LINE" else "ink"
+            s.fill(LABEL.path(k, 20, inner, ry2), "b" if k == "RISK LINE" else "a")
+            s.fill(TEXT.path(v, 23, inner, ry2 + 26), ink)
+            ry2 += 58
+        s.rule(inner, bt + 350, right_x + box_w - 24, bt + 350, width=1)
+        coaster(s, inner, bt + 402, box_w - 48, 82, bt + 454)
+        s.rule(inner, bt + 486, right_x + box_w - 24, bt + 486, width=1)
+        for i in range(6):
+            register_stamp(s, inner + 20 + i * 56, bt + 512, i + 1, r=17)
+        body_end = max(left_end_y, bt + 534)
+
+    footer = body_end + 28
+    s.rule(MARGIN, footer, w - MARGIN, footer, ink="ink", width=1.5)
+    stubs = [
+        ("SIDE · 01", "NIGHT MARKET", "夜市 · 交易街支线", "a"),
+        ("SIDE · 02", "LEVERAGE COASTER", "杠杆过山车 · 贴近风险线", "b"),
+        ("SIDE · 03", "POST OFFICE LETTERS", "邮局来信 · 票据与印章", "a"),
+    ]
+    if mobile:
+        ry3 = footer + 36
+        for tag, en, zh, ink in stubs:
+            s.fill(PIXEL.path(tag, 20, MARGIN, ry3), ink)
+            s.fill(LABEL.path(en, 24, MARGIN + 130, ry3), "ink")
+            s.fill(PIXEL.path(zh, 24, MARGIN, ry3 + 34), "ink")
+            ry3 += 76
+            s.rule(MARGIN, ry3 - 26, w - MARGIN, ry3 - 26, width=1, extra=' stroke-dasharray="3 6"')
+        s.fill(PIXEL.path("新手 / 标准 / 严格 · 只用虚拟资金", 24, MARGIN, ry3 + 6), "a")
+        end_y = ry3 + 12
+    else:
+        # Three perforated ticket stubs side by side + swatches tucked on the right
+        stub_area = w - 2 * MARGIN - 236
+        col_w = stub_area / 3
+        for i, (tag, en, zh, ink) in enumerate(stubs):
+            sx = MARGIN + i * col_w
+            if i:
+                s.rule(sx - 16, footer + 18, sx - 16, footer + 114, width=1, extra=' stroke-dasharray="4 5"')
+            s.fill(PIXEL.path(tag, 19, sx, footer + 42), ink)
+            s.fill(LABEL.path(en, 22, sx, footer + 78), "ink")
+            s.fill(PIXEL.path(zh, 22, sx, footer + 110), "ink")
+        s.rule(MARGIN + stub_area + 10, footer + 18, MARGIN + stub_area + 10, footer + 114, width=1)
+        s.fill(PIXEL.path("新手 / 标准 / 严格", 21, w - MARGIN, footer + 44, "end"), "ink")
+        s.swatches(w - MARGIN - 196, footer + 78)
+        end_y = footer + 116
+    s.finish(end_y + (50 if not mobile else 44))
     write(f"kachi-game-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
@@ -392,6 +708,20 @@ def slash(s, x, base, size):
     )
 
 
+def fit_pair_size(pairs, width, start, index_gap=0):
+    """Largest Bricolage size whose longest twin pair fits one column."""
+    size = start
+    while size > 20:
+        widest = max(
+            PAIR.width(a, size) + PAIR.width(" / ", size) + PAIR.width(b, size)
+            for a, b in pairs
+        )
+        if widest + index_gap <= width:
+            return size, widest
+        size -= 1
+    return size, widest
+
+
 def kachi(theme, mobile=False):
     desc = (
         "Kachi: the pair rally / selloff set large, rally in blue and selloff in red. "
@@ -417,41 +747,85 @@ def kachi(theme, mobile=False):
         s.fill(PAIR.path("rally", size, MARGIN, base), "a")
         slash(s, MARGIN + aw + size * gap * 0.25, base, size)
         s.fill(PAIR.path("selloff", size, w - MARGIN, base, "end"), "b")
-    y = base + size * 0.28 + 10
+    y = base + size * 0.25 + 14
     s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
-    y += 54
-    s.fill(PIXEL.path("THE TRICK", s.slug, MARGIN, y - 6), "b")
-    indent = 0 if mobile else 190
+    body = y + 46
+
     if mobile:
-        y += 44
-    trick = 34 if not mobile else 40
-    for line in TEXT.wrap(KACHI_TRICK, trick, w - 2 * MARGIN - indent):
-        s.fill(TEXT.path(line, trick, MARGIN + indent, y), "ink")
-        y += trick * 1.3
-    y += 10
-    s.rule(MARGIN, y, w - MARGIN, y, width=1, extra=' stroke-dasharray="3 6"')
-    y += 56
-    x, size2 = MARGIN, (36 if not mobile else 44)
-    for first, second in KACHI_PAIRS:
-        piece = PAIR.width(f"{first} / {second}", size2)
-        if x > MARGIN and x + piece > w - MARGIN:
-            x, y = MARGIN, y + 54
-        s.fill(PAIR.path(first, size2, x, y), "a")
-        sx = x + PAIR.width(first + " ", size2)
-        s.fill(PAIR.path("/", size2, sx, y), "b")
-        s.fill(PAIR.path(second, size2, sx + PAIR.width("/ ", size2), y), "b")
-        x += piece + 44
-    y += 40
-    s.rule(MARGIN, y, w - MARGIN, y, width=1)
-    y += 48
-    if mobile:
-        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS", s.slug, MARGIN, y, tnum=True), "ink")
-        s.fill(PIXEL.path("159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, y + 36, tnum=True), "ink")
-        y += 36
+        left_x, left_w = MARGIN, w - 2 * MARGIN
     else:
-        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS · 159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, y, tnum=True), "ink")
-        s.swatches(w - MARGIN - 196, y - 18)
-    s.finish(y + 64)
+        left_x, left_w = MARGIN, 820
+        right_x = 960
+    # ── left: the trick as two colour-coded statements + a crossing price chart
+    s.fill(PIXEL.path("THE TRICK", s.slug, left_x, body), "b")
+    ly = body + 62
+    s.fill(LABEL.path("A RALLY IS", 27, left_x, ly), "ink")
+    ly += 54
+    s.fill(TEXT.path("buyers pushing prices up.", 41, left_x, ly), "a")
+    ly += 26
+    s.rule(left_x, ly, left_x + left_w, ly, width=1, extra=' stroke-dasharray="3 6"')
+    ly += 48
+    s.fill(LABEL.path("A SELLOFF IS", 27, left_x, ly), "ink")
+    ly += 54
+    s.fill(TEXT.path("sellers pushing them down.", 41, left_x, ly), "b")
+    ly += 24
+    s.rule(left_x, ly, left_x + left_w, ly, width=1, extra=' stroke-dasharray="3 6"')
+    chart_y = ly + 48
+    chart_h = 138 if not mobile else 108
+    s.trend_plot(left_x, chart_y, left_w, chart_h - 14, mobile=mobile)
+    s.rule(left_x, chart_y + chart_h + 10, left_x + left_w, chart_y + chart_h + 10, ink="rule", width=1, extra=' stroke-dasharray="1 7"')
+    left_bottom = chart_y + chart_h + 10
+
+    if mobile:
+        s.rule(MARGIN, left_bottom + 42, w - MARGIN, left_bottom + 42, ink="ink", width=1.5)
+        body2 = left_bottom + 92
+        s.fill(PIXEL.path("MORE PAIRS", s.slug, MARGIN, body2), "ink")
+        s.fill(PIXEL.path("08", 21, MARGIN + left_w, body2, "end"), "ink")
+        s.rule(MARGIN, body2 + 16, w - MARGIN, body2 + 16, width=1)
+        size2, _ = fit_pair_size(KACHI_PAIRS, left_w - 44, 36, 44)
+        row_h = round(size2 * 1.42)
+        rx, ry = MARGIN, body2 + 76
+        for i, (first, second) in enumerate(KACHI_PAIRS):
+            s.fill(PIXEL.path(f"{i + 1:02d}", 19, rx, ry), "ink")
+            s.fill(PAIR.path(first, size2, rx + 44, ry), "a")
+            sx = rx + 44 + PAIR.width(first, size2)
+            slash(s, sx + size2 * 0.12, ry, size2 * 0.78)
+            s.fill(PAIR.path(second, size2, sx + size2 * 0.44, ry), "b")
+            if i < len(KACHI_PAIRS) - 1:
+                s.rule(rx, ry + size2 * 0.28, w - MARGIN, ry + size2 * 0.28, width=1, extra=' stroke-dasharray="3 6"')
+            ry += row_h
+        end_y = ry - row_h + 26
+        s.rule(MARGIN, end_y, w - MARGIN, end_y, ink="ink", width=1.5)
+        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS", s.slug, MARGIN, end_y + 54, tnum=True), "ink")
+        s.fill(PIXEL.path("159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, end_y + 96, tnum=True), "ink")
+        end_y += 96
+    else:
+        # ── right: an indexed specimen rack of the eight pairs
+        right_w = w - MARGIN - right_x
+        s.fill(PIXEL.path("MORE PAIRS", s.slug, right_x, body), "ink")
+        s.fill(PIXEL.path("08", 21, right_x + right_w, body, "end"), "ink")
+        s.rule(right_x, body + 16, right_x + right_w, body + 16, width=1)
+        idx = 44
+        size2, _ = fit_pair_size(KACHI_PAIRS, right_w - idx, 38, idx)
+        row_h = round(size2 * 1.45)
+        ry = body + 78
+        for i, (first, second) in enumerate(KACHI_PAIRS):
+            s.fill(PIXEL.path(f"{i + 1:02d}", 19, right_x, ry), "ink")
+            s.fill(PAIR.path(first, size2, right_x + idx, ry), "a")
+            sx = right_x + idx + PAIR.width(first, size2)
+            slash(s, sx + size2 * 0.12, ry, size2 * 0.78)
+            s.fill(PAIR.path(second, size2, sx + size2 * 0.44, ry), "b")
+            if i < len(KACHI_PAIRS) - 1:
+                s.rule(right_x, ry + size2 * 0.28, right_x + right_w, ry + size2 * 0.28, width=1, extra=' stroke-dasharray="3 6"')
+            ry += row_h
+        right_bottom = ry - row_h + 22
+        body_end = max(left_bottom, right_bottom)
+        end_y = body_end + 26
+        s.rule(MARGIN, end_y, w - MARGIN, end_y, ink="ink", width=1.5)
+        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS · 159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, end_y + 54, tnum=True), "ink")
+        s.swatches(w - MARGIN - 196, end_y + 34)
+        end_y += 54
+    s.finish(end_y + (54 if not mobile else 44))
     write(f"kachi-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
