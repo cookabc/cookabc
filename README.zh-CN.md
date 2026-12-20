@@ -4,7 +4,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
-  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版。两件边做边学的财经小工具。">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版，旁边有墨色条、套准标和三栏版权记。两件边做边学的财经小工具。">
 </picture>
 
 你好，我是 **cookabc**。我做边做边学的财经小工具：Kachi 把容易搞混的财经英语词成对来教，Kachi 交易街把投资抉择变成六站小游戏。
@@ -24,7 +24,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-dark.svg">
-  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门：rally 是买盘把价格推高，selloff 是卖盘把价格砸低。更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。8 个内容包、281 个条目（244 个不同词义）、167 组词对、159 节课、2,032 道题。">
+  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi：rally 印蓝色，selloff 印红色。窍门用两句彩色的话和交叉的蓝升红降价格线呈现；右边索引列出更多词对：slump / rebound、beat / miss、revenue / earnings、coupon / yield、hawkish / dovish、capex / opex、in-sample / out-of-sample、hedge / pledge。8 个内容包、281 个条目（244 个不同词义）、167 组词对、159 节课、2,032 道题。">
 </picture>
 </a>
 
@@ -52,7 +52,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-dark.svg">
-  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街：Play the street。六站，每站三张票：1. 分配资金（Allocation）——宽基 ETF、单股、现金；2. 限价下单（Limit orders）——限价、市价、先不下单；3. 财报估值（Earnings）——利润、每股盈利和市盈率；4. 期权到期（Option expiry）——看涨期权与回本价；5. 杠杆压力（Leverage）——保证金、清算线和过山车；6. 钱包安全（Wallet safety）——六枚章与风险线。标准档：6 枚章、70 分、$7,000 风险线。夜市、杠杆过山车和邮局来信。">
+  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街：Play the street 双版错位套印。蓝色路线串起六站，每站三张票：1. 分配资金（Allocation）——宽基 ETF、单股、现金；2. 限价下单（Limit orders）——限价、市价、先不下单；3. 财报估值（Earnings）——利润、每股盈利和市盈率；4. 期权到期（Option expiry）——看涨期权与回本价；5. 杠杆压力（Leverage）——保证金、清算线和过山车；6. 钱包安全（Wallet safety）——六枚章与风险线。标准档：6 枚章、70 分、$7,000 风险线。夜市、杠杆过山车和邮局来信。旁边的虚拟资金账本写着 $10,000，还画了杠杆过山车和六枚章。">
 </picture>
 </a>
 

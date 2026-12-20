@@ -44,22 +44,27 @@ top. The slug names the plate and the sheet (PLATE A · KACHI, PLATE B · KACHI
 交易街). Ark Pixel is the slug voice, the hand of the person running the press.
 
 1. **Masthead:** `cookabc` across the full measure, printed once per plate and
-   offset a few pixels. A registration target and the colour bar are real
-   printer's furniture, not decoration.
+   offset a few pixels. A registration target, colour bar and a ruled three-column
+   colophon are real printer's furniture, not decoration. Paper carries a fine
+   two-ink grain; halftone dots, when present, are only plate A or B at smaller
+   sizes — a roll test, never a third ink.
 2. **Proof A, Kachi:** one pair at poster scale (rally in blue, a red slash,
-   selloff in red), the trick, and a specimen line of more pairs.
-3. **Proof B, Kachi 交易街:** the six-stop route set as a ruled list — Chinese
-   stop name in Ark Pixel, English label in ink, the stake at the right in blue
-   numbers and red risk-line labels; `PLAY THE STREET.` is the double-printed
-   headline.
+   selloff in red); below it the trick is set as two colour-coded statements
+   with a crossing blue-up / red-down price plot on the left and an indexed
+   specimen rack of eight pairs on the right. `THE TRICK` opens the argument.
+3. **Proof B, Kachi 交易街:** `PLAY THE STREET.` stays the double-printed
+   headline. The six stops run down a blue route line — Chinese stop name in Ark
+   Pixel, English label in ink, stake at the right. A ruled play-money ledger
+   carries the starting stake, the standard tier, the red risk line, a small
+   leverage coaster and six register-offset stamps.
 4. **Screens:** captures framed by two hairlines out of register — Kachi on its
    live PWA, Kachi 交易街 from its built offline game.
 
 ## Motion
 
 There is one moment: on load, the masthead's two plates arrive from opposite
-corners and land almost in register (1.8 s, expo-out). With reduced motion,
-the sheet shows the landed state. Nothing else moves.
+corners with a slight tilt and land almost in register (2 s, expo-out). With
+reduced motion, the sheet shows the landed state. Nothing else moves.
 
 ## Responsive
 
@@ -70,6 +75,8 @@ to 30 px so it reads at about 0.45x.
 
 ## Don’t
 
-- Add a third colour, gradients, or shadows.
+- Add a third colour, gradients, or shadows. Print texture stays in plate A /
+  plate B dots and the paper grain; never introduce a tint colour outside the
+  two plates and their overprint (except inside unretouched captures).
 - Put text in an image that the README should carry as a link.
 - Show any project other than Kachi and Kachi 交易街 without updating PRODUCT.md.

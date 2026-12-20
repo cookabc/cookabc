@@ -4,7 +4,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/masthead-dark.svg">
-  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register. Two ways to learn finance by doing.">
+  <img src="assets/proof-20261216/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register, with a colour bar, registration target and three-column colophon. Two ways to learn finance by doing.">
 </picture>
 
 Hi, I’m **cookabc**. I make small things for learning finance by doing: Kachi pairs the finance-English words people mix up, and Kachi 交易街 turns investing decisions into a six-stop game.
@@ -24,7 +24,7 @@ Hi, I’m **cookabc**. I make small things for learning finance by doing: Kachi 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-proof-dark.svg">
-  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick: a rally is buyers pushing prices up; a selloff is sellers pushing them down. More pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts.">
+  <img src="assets/proof-20261216/kachi-proof-light.svg" width="1600" alt="Kachi: rally in blue, selloff in red. The trick is set in two colour-coded statements with crossing blue-up and red-down price lines; an indexed rack lists more pairs: slump / rebound, beat / miss, revenue / earnings, coupon / yield, hawkish / dovish, capex / opex, in-sample / out-of-sample, hedge / pledge. 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts.">
 </picture>
 </a>
 
@@ -52,7 +52,7 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261216/kachi-game-proof-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261216/kachi-game-proof-dark.svg">
-  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街: Play the street. Six stops with three tickets each: 1. Allocation (分配资金) — Broad ETF, single stock, cash; 2. Limit orders (限价下单) — Limit, market, wait; 3. Earnings (财报估值) — Profit, EPS and P/E; 4. Option expiry (期权到期) — Call option and break-even; 5. Leverage (杠杆压力) — Margin, liquidation line and the coaster; 6. Wallet safety (钱包安全) — Six stamps and the risk line. Standard tier: six stamps, 70 points, $7,000 risk line. Night market, leverage coaster and post-office letters.">
+  <img src="assets/proof-20261216/kachi-game-proof-light.svg" width="1600" alt="Kachi 交易街: Play the street, set twice out of register. A blue route line connects six stops with three tickets each: 1. Allocation (分配资金) — Broad ETF, single stock, cash; 2. Limit orders (限价下单) — Limit, market, wait; 3. Earnings (财报估值) — Profit, EPS and P/E; 4. Option expiry (期权到期) — Call option and break-even; 5. Leverage (杠杆压力) — Margin, liquidation line and the coaster; 6. Wallet safety (钱包安全) — Six stamps and the risk line. Standard tier: six stamps, 70 points, $7,000 risk line. Night market, leverage coaster and post-office letters. A play-money ledger carries the $10,000 stake, the leverage coaster and six stamps.">
 </picture>
 </a>
 
