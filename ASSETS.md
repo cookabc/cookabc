@@ -1,18 +1,16 @@
 # Profile artwork
 
 `README.md` and `README.zh-CN.md` are the published GitHub profile. Every image
-they show lives under `assets/proof-20261216/`, in four editions: desktop and
+they show lives under `assets/proof-20261222/`, in four editions: desktop and
 phone, light and dark.
 
 ## Rebuilding
 
 ```bash
 npm install && npx playwright install chromium   # once
-# Kachi is captured live; Kachi 交易街 needs its built offline game:
-#   cd <cookabc/kachi-game checkout> && npm ci && npm run build
-KACHI_GAME_URL=file:///abs/path/to/kachi-game/exports/kachi-investor.html node tools/capture.mjs
+node tools/capture.mjs                            # live sites → .capture/
 python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
-npm run render                                   # .capture/ → assets/proof-20261216/
+npm run render                                   # .capture/ → assets/proof-20261222/
 ```
 
 `render.py` deletes and rewrites the whole artwork folder, so a run always
@@ -27,9 +25,9 @@ matches the code.
   `games/kachi-investor/game/i18n/zh-CN.json`, the ticket/risk rules in
   `KACHI.md` and `ga-kernel.js`.
 - `*-screens-*.png`: unretouched captures, made by `tools/capture.mjs` at
-  1440 px (desktop) and 390 px (phone). Kachi is captured from the live site;
-  Kachi 交易街 is captured from its built offline export (`KACHI_GAME_URL`).
-  They are scaled and framed, never redrawn.
+  1440 px (desktop) and 390 px (phone). Kachi comes from kachi-duo.vercel.app
+  and Kachi 交易街 from kachi-game.vercel.app; `KACHI_URL` and `KACHI_GAME_URL`
+  override the two. They are scaled and framed, never redrawn.
 - `masthead-*.svg`: the name sheet, with the profile's only animation.
 
 ## Rules

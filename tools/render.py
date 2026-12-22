@@ -21,7 +21,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "assets" / "proof-20261216"
+OUT = ROOT / "assets" / "proof-20261222"
 CAPTURE = ROOT / ".capture"
 FONTS = ROOT / "tools" / "fonts"
 PIXEL_FONT = ROOT / "assets" / "ark-pixel-12px-proportional-latin.woff2"
@@ -882,7 +882,7 @@ def screens(name, host, theme, mobile=False):
         plate_frame(canvas, (x, y, x + ph_w, y + ph.height), theme)
         draw = ImageDraw.Draw(canvas)
         draw.text((margin, 72), host.upper(), font=font, fill=t["ink"])
-        draw.text((margin, y + ph.height + 44), "PHONE · 390 PX · 2026-12-16", font=font, fill=t["ink"])
+        draw.text((margin, y + ph.height + 44), "PHONE · 390 PX · 2026-12-22", font=font, fill=t["ink"])
     else:
         W = 1600
         font = pixel_font(24)
@@ -905,7 +905,7 @@ def screens(name, host, theme, mobile=False):
         draw.text((margin, top + h + 44), "DESKTOP · 1440 PX", font=font, fill=t["ink"])
         label = "PHONE · 390 PX"
         draw.text((px, top + h + 44), label, font=font, fill=t["ink"])
-        right = "UNRETOUCHED · 2026-12-16"
+        right = "UNRETOUCHED · 2026-12-22"
         draw.text((W - margin - draw.textlength(right, font=font), 72), right, font=font, fill=t["ink"])
     crop_marks(draw, canvas.size, theme)
     out = OUT / f"{name}-screens{'-mobile' if mobile else ''}-{theme}.png"
@@ -925,8 +925,8 @@ def main():
             masthead(theme, mobile)
             kachi(theme, mobile)
             kachi_game(theme, mobile)
-            screens("kachi", "kachi-game.vercel.app", theme, mobile)
-            screens("kachi-game", "cookabc/kachi-game", theme, mobile)
+            screens("kachi", "kachi-duo.vercel.app", theme, mobile)
+            screens("kachi-game", "kachi-game.vercel.app", theme, mobile)
     summary = {p.name: p.stat().st_size for p in sorted(OUT.iterdir())}
     print(json.dumps(summary, indent=1))
 

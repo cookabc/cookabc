@@ -58,7 +58,7 @@ top. The slug names the plate and the sheet (PLATE A · KACHI, PLATE B · KACHI
    carries the starting stake, the standard tier, the red risk line, a small
    leverage coaster and six register-offset stamps.
 4. **Screens:** captures framed by two hairlines out of register — Kachi on its
-   live PWA, Kachi 交易街 from its built offline game.
+   live site, Kachi 交易街 from its live site.
 
 ## Motion
 

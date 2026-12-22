@@ -30,7 +30,7 @@ Name: cookabc. Statement: "Two ways to learn finance by doing." The presentation
 
 ## Evidence on Hand
 
-Live captures of kachi-game.vercel.app and captures of the built Kachi 交易街 game (`KACHI_GAME_URL`), product copy and counts from cookabc/Kachi and cookabc/kachi-game. English and Chinese profile editions. Counts and copy must be re-checked against the repositories whenever the products change.
+Live captures of kachi-duo.vercel.app and kachi-game.vercel.app, product copy and counts from cookabc/Kachi and cookabc/kachi-game. English and Chinese profile editions. Counts and copy must be re-checked against the repositories whenever the products change.
 
 ## Product Principles
 
