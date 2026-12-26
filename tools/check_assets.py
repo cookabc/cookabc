@@ -19,6 +19,8 @@ def check_file(path):
         tree = ET.parse(path)
     except (ET.ParseError, OSError) as error:
         return [f"{path.name}: {error}"]
+    if tree.getroot().tag != SVG + "svg":
+        return [f"{path.name}: expected an SVG root"]
     errors = []
     for element in tree.iter():
         if element.tag in {SVG + "script", SVG + "foreignObject"}:

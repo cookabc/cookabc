@@ -5,6 +5,9 @@
   "scripts": {
     "test:capture": "node --test tests/*.test.mjs",
     "capture": "node tools/capture.mjs",
+    "render:vectors": ".venv/bin/python tools/render.py --vectors",
+    "render:recover": ".venv/bin/python tools/render.py --recover",
+    "test:render": ".venv/bin/python tests/render_contract.py && .venv/bin/python tools/verify_render.py",
     "render": ".venv/bin/python tools/render.py",
     "check": "python3 tools/check_assets.py && python3 -m unittest discover -s tests",
     "maintain": "uv run --no-project --python 3.12 --with-requirements maintenance/requirements.txt python -B maintenance/check.py",

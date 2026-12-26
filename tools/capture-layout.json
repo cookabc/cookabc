@@ -1,0 +1,9 @@
+{
+  "sites": {
+    "kachi": "kachi-duo.vercel.app",
+    "kachi-game": "kachi-game.vercel.app"
+  },
+  "desktop": { "width": 1440, "height": 900 },
+  "phone": { "width": 390, "height": 844 },
+  "deviceScaleFactor": 2
+}

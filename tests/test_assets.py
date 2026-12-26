@@ -111,7 +111,8 @@ class TypographyContractTests(unittest.TestCase):
         import ast
 
         renderer = Path(__file__).resolve().parents[1] / "tools" / "render.py"
-        tree = ast.parse(renderer.read_text())
+        source = renderer.with_name("lettering.py").read_text() + "\n" + renderer.read_text()
+        tree = ast.parse(source)
         roles = {
             stmt.targets[0].id: ast.literal_eval(stmt.value.args[1])
             for stmt in tree.body

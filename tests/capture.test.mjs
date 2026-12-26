@@ -13,6 +13,7 @@ test('a failed last view preserves every existing capture', async t => {
     await mkdir(join(root, 'tools'))
     const script = join(root, 'tools/capture.mjs')
     await copyFile(new URL('../tools/capture.mjs', import.meta.url), script)
+    await copyFile(new URL('../tools/capture-layout.json', import.meta.url), join(root, 'tools/capture-layout.json'))
     let fail = false
     let requests = 0
     const server = createServer((req, res) => {

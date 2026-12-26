@@ -1,27 +1,16 @@
-import { access, mkdtemp, readdir, rename, rm } from 'node:fs/promises'
+import { access, mkdtemp, readdir, readFile, rename, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 
 const OUT = fileURLToPath(new URL('../.capture', import.meta.url))
 
-const KACHI_URL = process.env.KACHI_URL || 'https://kachi-duo.vercel.app/'
-const GAME_URL = process.env.KACHI_GAME_URL || 'https://kachi-game.vercel.app/'
-
-const desktop = {
-    viewport: { width: 1440, height: 900 },
-    deviceScaleFactor: 2,
-    locale: 'en-US',
-    colorScheme: 'light',
-}
-const phone = {
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-    locale: 'en-US',
-    colorScheme: 'light',
-}
+const layout = JSON.parse(await readFile(new URL('./capture-layout.json', import.meta.url), 'utf8'))
+const KACHI_URL = process.env.KACHI_URL || `https://${layout.sites.kachi}/`
+const GAME_URL = process.env.KACHI_GAME_URL || `https://${layout.sites['kachi-game']}/`
+const defaults = { deviceScaleFactor: layout.deviceScaleFactor, colorScheme: 'light' }
+const desktop = { ...defaults, viewport: layout.desktop }
+const phone = { ...defaults, viewport: layout.phone, isMobile: true, hasTouch: true }
 
 const views = [
     ['kachi-desktop', desktop],
