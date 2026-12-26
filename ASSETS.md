@@ -13,6 +13,12 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 npm run render                                   # .capture/ → assets/proof-20261222/
 ```
 
+`capture.mjs` checks HTTP status, screen-specific controls, fonts and visible
+images before promoting all four screenshots together. If capture fails the
+previous set stays in place. After an interrupted rename, inspect
+`.capture.previous/` before retrying. Run `npm run test:capture` to exercise
+the capture workflow with local fixtures, including a failed fourth request.
+
 `render.py` builds in a temporary folder and checks both profiles against it
 before replacing the proof folder. A failed install restores the previous
 folder. After an interrupted rename, inspect the hidden `.proof-*.previous`

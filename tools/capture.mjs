@@ -1,10 +1,11 @@
 // Capture the two featured public products from their live sites.
 // Output goes to .capture/ (gitignored); tools/render.py frames it into assets/.
-import { mkdir } from 'node:fs/promises'
+import { access, mkdtemp, readdir, rename, rm } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { chromium } from 'playwright'
 
-const OUT = new URL('../.capture/', import.meta.url).pathname
-await mkdir(OUT, { recursive: true })
+const OUT = fileURLToPath(new URL('../.capture', import.meta.url))
 
 const KACHI_URL = process.env.KACHI_URL || 'https://kachi-duo.vercel.app/'
 const GAME_URL = process.env.KACHI_GAME_URL || 'https://kachi-game.vercel.app/'
@@ -24,64 +25,88 @@ const phone = {
     colorScheme: 'light',
 }
 
-const browser = await chromium.launch()
-const settle = (page, ms = 3500) => page.waitForTimeout(ms)
+const views = [
+    ['kachi-desktop', desktop],
+    ['kachi-phone', phone],
+    ['kachi-game-phone', phone],
+    ['kachi-game-desktop', desktop],
+]
 
-async function open(options, url) {
-    const context = await browser.newContext(options)
-    const page = await context.newPage()
-    await page.goto(url, { waitUntil: 'networkidle' })
-    await settle(page)
-    return { context, page }
+async function capture(browser, folder, name, options) {
+    const game = name.startsWith('kachi-game')
+    const url = new URL(game ? GAME_URL : KACHI_URL)
+    if (game) url.searchParams.set('tier', 'standard')
+    const page = await browser.newPage({ ...options, locale: game ? 'zh-CN' : 'en-US', reducedMotion: 'reduce' })
+    try {
+        const response = await page.goto(url.href, { waitUntil: 'domcontentloaded' })
+        if (response && !response.ok()) throw new Error(`${name}: HTTP ${response.status()}`)
+        if (game) {
+            await page.waitForFunction(() => window.__GA__ && document.body.classList.contains('painted'))
+            const start = page.locator('[data-ga-ui="start"]:enabled')
+            await start.waitFor()
+            if (options === desktop) {
+                await start.click()
+                await page.locator('.ticket').first().waitFor()
+            }
+        } else {
+            const today = page.locator('.today .btn')
+            await today.waitFor()
+            const welcome = page.getByRole('button', { name: 'Got it', exact: true }).first()
+            if (await welcome.isVisible()) await welcome.click()
+            if (options === phone) {
+                await today.click()
+                await page.locator('.twin').first().waitFor()
+            }
+        }
+        await page.waitForFunction(() => document.fonts.status === 'loaded' &&
+            [...document.images].every(img => img.complete || !img.getClientRects().length ||
+                img.getBoundingClientRect().top >= innerHeight || img.getBoundingClientRect().bottom <= 0),
+            null, { timeout: 15000 })
+        await page.evaluate(async () => {
+            await document.fonts.ready
+            const visible = [...document.images].filter(img => img.getClientRects().length &&
+                img.getBoundingClientRect().top < innerHeight && img.getBoundingClientRect().bottom > 0)
+            await Promise.all(visible.map(img => img.decode()))
+        })
+        await page.screenshot({ path: join(folder, name + '.png'), animations: 'disabled', timeout: 15000 })
+    } finally {
+        await page.close()
+    }
 }
 
-// Kachi: home on desktop, with the one-time welcome note dismissed.
-{
-    const { context, page } = await open(desktop, KACHI_URL)
-    const welcome = page.getByRole('button', { name: 'Got it', exact: true })
-    if (await welcome.count()) await welcome.first().click()
-    await settle(page, 1500)
-    await page.screenshot({ path: `${OUT}kachi-desktop.png` })
-    await context.close()
+async function exists(path) {
+    try { await access(path); return true }
+    catch (error) {
+        if (error.code === 'ENOENT') return false
+        throw error
+    }
 }
 
-// Kachi: the first twin teach card on a phone.
-{
-    const { context, page } = await open(phone, KACHI_URL)
-    await page.locator('.today .btn').click()
-    await page.locator('.twin').first().waitFor()
-    await settle(page, 2000)
-    await page.screenshot({ path: `${OUT}kachi-phone.png` })
-    await context.close()
+// A failed fourth capture must never leave three new frames in the published set.
+const previous = OUT + '.previous'
+if (await exists(previous)) throw new Error('Inspect the previous capture before retrying: ' + previous)
+const stage = await mkdtemp(OUT + '.stage-')
+try {
+    const browser = await chromium.launch()
+    try {
+        for (const [name, options] of views) await capture(browser, stage, name, options)
+    } finally {
+        await browser.close()
+    }
+    const hadPrevious = await exists(OUT)
+    if (hadPrevious) {
+        const names = views.map(([name]) => name + '.png')
+        const extra = (await readdir(OUT)).filter(file => !names.includes(file))
+        if (extra.length) throw new Error('Unexpected files in capture folder: ' + extra.join(', '))
+        await rename(OUT, previous)
+    }
+    try { await rename(stage, OUT) }
+    catch (error) {
+        if (hadPrevious) await rename(previous, OUT)
+        throw error
+    }
+    if (hadPrevious) await rm(previous, { recursive: true })
+    console.log(`captured ${views.length} views into ${OUT}`)
+} finally {
+    await rm(stage, { recursive: true, force: true })
 }
-
-async function openGame(options) {
-    const url = new URL(GAME_URL)
-    url.searchParams.set('tier', 'standard')
-    const context = await browser.newContext({ ...options, locale: 'zh-CN', reducedMotion: 'reduce' })
-    const page = await context.newPage()
-    await page.goto(url.href, { waitUntil: 'networkidle' })
-    await page.waitForFunction(() => window.__GA__ && document.body.classList.contains('painted'))
-    await settle(page, 600)
-    return { context, page }
-}
-
-// Kachi 交易街: the opening sheet on a phone, before choosing a tier.
-{
-    const { context, page } = await openGame(phone)
-    await page.screenshot({ path: `${OUT}kachi-game-phone.png` })
-    await context.close()
-}
-
-// Kachi 交易街: station 1 on desktop, after starting the standard tier.
-{
-    const { context, page } = await openGame(desktop)
-    await page.click('[data-ga-ui="start"]:enabled')
-    await page.locator('.ticket').first().waitFor()
-    await settle(page, 700)
-    await page.screenshot({ path: `${OUT}kachi-game-desktop.png` })
-    await context.close()
-}
-
-await browser.close()
-console.log(`captured into ${OUT}`)

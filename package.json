@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:capture": "node --test tests/capture.test.mjs",
     "capture": "node tools/capture.mjs",
     "render": ".venv/bin/python tools/render.py",
     "check": "python3 tools/check_assets.py && python3 -m unittest discover -s tests"
