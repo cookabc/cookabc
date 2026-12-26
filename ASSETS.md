@@ -13,8 +13,10 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 npm run render                                   # .capture/ → assets/proof-20261222/
 ```
 
-`render.py` deletes and rewrites the whole artwork folder, so a run always
-matches the code.
+`render.py` builds in a temporary folder and checks both profiles against it
+before replacing the proof folder. A failed install restores the previous
+folder. After an interrupted rename, inspect the hidden `.proof-*.previous`
+backup under `assets/` before running again.
 
 ## Source material
 
@@ -44,7 +46,7 @@ matches the code.
 
 Run `python3 tools/check_assets.py` and `python3 -m unittest discover -s tests -v`.
 The checker validates both README editions, local image references, alt text,
-explicit anchors, matching bilingual destinations, PNG dimensions and SVG
+explicit anchors, matching bilingual destinations, ordered desktop and phone variants, PNG dimensions and chunk checksums, and SVG
 animation timelines. It also rejects executable SVG content.
 
 ## Font licences

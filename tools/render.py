@@ -12,6 +12,7 @@ carry no font files. Screens are composed from real captures in .capture/
 
 import io
 import json
+from publish import build_artwork
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -361,8 +362,8 @@ class Sheet:
         )
 
 
-def write(name, markup):
-    (OUT / name).write_text(markup, encoding="utf-8")
+def write(directory, name, markup):
+    (directory / name).write_text(markup, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- masthead
@@ -422,7 +423,7 @@ def colophon(s, y, items, mobile=False):
     return y + 92
 
 
-def masthead(theme, mobile=False):
+def masthead(directory, theme, mobile=False):
     w = 800 if mobile else 1600
     s = Sheet(
         w,
@@ -464,7 +465,7 @@ def masthead(theme, mobile=False):
             ("THE PRESS", "TWO INKS · ONE SHEET · NO THIRD"),
         ])
     s.finish(bottom + (42 if not mobile else 36))
-    write(f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+    write(directory, f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 # ---------------------------------------------------------------- proof A: Kachi 交易街
@@ -527,7 +528,7 @@ def coaster(s, x, y, w, h, risk_y, label=True):
         s.fill(PIXEL.path(tag, 19, tx, risk_y - 8), "b")
 
 
-def kachi_game(theme, mobile=False):
+def kachi_game(directory, theme, mobile=False):
     desc = (
         "Kachi 交易街: six stops played for stamps with $10,000 of virtual money — "
         + "; ".join(f"{n}. {zh} ({en}): {note}" for n, en, zh, note in KACHI_GAME_STOPS)
@@ -681,7 +682,7 @@ def kachi_game(theme, mobile=False):
         s.swatches(w - MARGIN - 196, footer + 78)
         end_y = footer + 116
     s.finish(end_y + (50 if not mobile else 44))
-    write(f"kachi-game-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+    write(directory, f"kachi-game-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 # ---------------------------------------------------------------- proof B: Kachi
@@ -722,7 +723,7 @@ def fit_pair_size(pairs, width, start, index_gap=0):
     return size, widest
 
 
-def kachi(theme, mobile=False):
+def kachi(directory, theme, mobile=False):
     desc = (
         "Kachi: the pair rally / selloff set large, rally in blue and selloff in red. "
         f"The trick: {KACHI_TRICK} More pairs from the course: "
@@ -826,7 +827,7 @@ def kachi(theme, mobile=False):
         s.swatches(w - MARGIN - 196, end_y + 34)
         end_y += 54
     s.finish(end_y + (54 if not mobile else 44))
-    write(f"kachi-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+    write(directory, f"kachi-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 # ---------------------------------------------------------------- screens (raster)
@@ -864,7 +865,7 @@ def crop_marks(draw, size, theme, inset=34, n=22):
             draw.line((cx, cy + sy * 6, cx, cy + sy * (6 + n)), fill=ink, width=1)
 
 
-def screens(name, host, theme, mobile=False):
+def screens(directory, name, host, theme, mobile=False):
     """Unretouched captures, framed by both plates. Desktop and phone sit apart."""
     t = THEMES[theme]
     desktop = Image.open(CAPTURE / f"{name}-desktop.png").convert("RGB")
@@ -908,7 +909,7 @@ def screens(name, host, theme, mobile=False):
         right = "UNRETOUCHED · 2026-12-22"
         draw.text((W - margin - draw.textlength(right, font=font), 72), right, font=font, fill=t["ink"])
     crop_marks(draw, canvas.size, theme)
-    out = OUT / f"{name}-screens{'-mobile' if mobile else ''}-{theme}.png"
+    out = directory / f"{name}-screens{'-mobile' if mobile else ''}-{theme}.png"
     canvas.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
     return out
 
@@ -916,17 +917,18 @@ def screens(name, host, theme, mobile=False):
 # ---------------------------------------------------------------- run
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.iterdir():
-        old.unlink()
+def render(directory):
     for theme in THEMES:
         for mobile in (False, True):
-            masthead(theme, mobile)
-            kachi(theme, mobile)
-            kachi_game(theme, mobile)
-            screens("kachi", "kachi-duo.vercel.app", theme, mobile)
-            screens("kachi-game", "kachi-game.vercel.app", theme, mobile)
+            masthead(directory, theme, mobile)
+            kachi(directory, theme, mobile)
+            kachi_game(directory, theme, mobile)
+            screens(directory, "kachi", "kachi-duo.vercel.app", theme, mobile)
+            screens(directory, "kachi-game", "kachi-game.vercel.app", theme, mobile)
+
+
+def main():
+    build_artwork(ROOT, OUT, render)
     summary = {p.name: p.stat().st_size for p in sorted(OUT.iterdir())}
     print(json.dumps(summary, indent=1))
 

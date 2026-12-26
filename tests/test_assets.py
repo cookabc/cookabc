@@ -51,7 +51,7 @@ class AssetTests(unittest.TestCase):
             root = Path(temp)
             (root / "assets").mkdir()
             image = base64.b64decode(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l1cAAAAASUVORK5CYII="
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
             )
             (root / "assets/image.png").write_bytes(image)
             for name, other in [
@@ -65,6 +65,28 @@ class AssetTests(unittest.TestCase):
                 errors, count = check_assets.check()
             self.assertEqual(errors, [])
             self.assertEqual(count, 1)
+            for bad in (image[:-1], image[:30], image[:42] + bytes([image[42] ^ 1]) + image[43:]):
+                (root / "assets/image.png").write_bytes(bad)
+                self.assertTrue(any("PNG" in error for error in check_assets.check(root)[0]))
+
+    def test_responsive_order_and_bilingual_click_targets(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "README.md").read_text()
+        for changed in (
+            source.replace("masthead-mobile-dark", "masthead-mobile-light", 1),
+            source.replace('media="(max-width: 600px)"', 'media="print"', 1),
+            source.replace('srcset="assets/', 'srcset=",assets/', 1),
+            source.replace("</picture>", "", 1),
+        ):
+            parser = check_assets.ProfileMarkup()
+            parser.feed(changed)
+            self.assertTrue(parser.errors)
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for name, target in [("README.md", "x"), ("README.zh-CN.md", "y")]:
+                (folder / name).write_text(source.replace('<a href="https://kachi-duo', f'<a href="https://{target}', 1))
+            self.assertTrue(any("click destinations" in e for e in check_assets.check(folder)[0]))
+
 
 
 class TypographyContractTests(unittest.TestCase):
@@ -105,3 +127,39 @@ class TypographyContractTests(unittest.TestCase):
         # 数字统计行必须显式走 tnum（Ark Pixel 无 tnum 时由 has_tnum 守卫跳过）
         self.assertIn('tnum=True', source)
         self.assertIn('self.has_tnum', source)
+
+
+class PublishTests(unittest.TestCase):
+    def test_failed_render_validation_and_install_preserve_previous_build(self):
+        from publish import build_artwork
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "assets" / "proof"
+            output.mkdir(parents=True)
+            (output / "old").write_text("previous")
+            for name in ("README.md", "README.zh-CN.md"):
+                (root / name).write_text('<img src="assets/proof/x.svg" alt="Sample">')
+
+            def render(folder):
+                (folder / "x.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+
+            def fail(folder):
+                raise OSError("render interrupted")
+
+            for builder in (fail, lambda folder: None):
+                with self.assertRaises((OSError, ValueError)):
+                    build_artwork(root, output, builder)
+                self.assertEqual((output / "old").read_text(), "previous")
+
+            rename = Path.rename
+            def interrupt(path, target):
+                if path.name == "proof" and target == output:
+                    raise OSError("install interrupted")
+                return rename(path, target)
+
+            with patch.object(Path, "rename", interrupt), self.assertRaises(OSError):
+                build_artwork(root, output, render)
+            self.assertEqual((output / "old").read_text(), "previous")
+            build_artwork(root, output, render)
+            self.assertEqual([item.name for item in output.iterdir()], ["x.svg"])
