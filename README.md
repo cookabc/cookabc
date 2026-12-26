@@ -4,20 +4,102 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-dark.svg">
-  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc, printed in two inks — blue and red — slightly out of register, with a colour bar, registration target and three-column colophon. Two ways to learn finance by doing.">
+  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc in two inks with a Kachi coin and two trading cards. Blue rises for rally, red falls for selloff.">
 </picture>
 
-Hi, I’m **cookabc**. I make small things for learning finance by doing: Kachi pairs the finance-English words people mix up, and Kachi 交易街 turns investing decisions into a six-stop game.
+I’m **cookabc**. I build games that let you practise reading markets.
 
-[Kachi](#kachi) · [Kachi 交易街](#kachi-game)
+| | Try a question | Open the app |
+|---|---|---|
+| **Kachi** | [Read a headline](#kachi) | [Learn in pairs →](https://kachi-duo.vercel.app/) |
+| **Trading Street** | [Place a limit order](#kachi-game) | [Play with virtual cash →](https://kachi-game.vercel.app/?seed=1042&tier=practice) |
 
 <a name="kachi"></a>
 
-## Kachi
+## 01　Kachi
 
-**Finance English, taught in pairs.** In a headline, one wrong word flips the story — so every word arrives beside the twin it gets confused with, and every question is decided by the difference.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/news-tape-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-dark.svg">
+  <img src="assets/proof-20261222/news-tape-light.svg" width="1600" alt="Example price falls from 100 to 94, down 6%.">
+</picture>
 
-**[Play Kachi →](https://kachi-duo.vercel.app/)** · [Source](https://github.com/cookabc/Kachi)
+**Fill in the headline.** A wave of selling sent shares down 6% in a broad **_____**.
+
+Choose a word to check the clues.
+
+<details>
+<summary>A　rally</summary>
+
+**Check the direction.** A rally takes prices up. Try *Shares rose 6% in a broad rally.*
+
+</details>
+
+<details>
+<summary>B　selloff</summary>
+
+**Correct.** The clues are *selling* and *down 6%*. A selloff is a wave of selling that pushes prices down.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/word-slip-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/word-slip-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/word-slip-dark.svg">
+  <img src="assets/proof-20261222/word-slip-light.svg" width="1600" alt="Prices rose in a rally and fell in a selloff.">
+</picture>
+
+[Next, try a limit order →](#kachi-game)
+
+</details>
+
+<a name="kachi-game"></a>
+
+## 02　Kachi 交易街
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-book-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-book-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-book-dark.svg">
+  <img src="assets/proof-20261222/order-book-light.svg" width="1600" alt="Buy 30 at a limit of $100.50. Sellers offer 10 at $100.40 and 20 at $101.">
+</picture>
+
+**Stop 2 · Limit orders.** You want 30 shares at up to $100.50 each. There are 10 for sale at $100.40 and another 20 at $101. How many can you buy right now?
+
+<details>
+<summary>A　0 shares</summary>
+
+**Look at the first offer.** Your limit is the highest price you will pay. $100.40 is ten cents below it.
+
+</details>
+
+<details>
+<summary>B　10 shares</summary>
+
+**Correct.** You spend $1,004. The other 20 shares stay unfilled. Respecting the limit earns the stamp.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/fill-slip-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/fill-slip-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/fill-slip-dark.svg">
+  <img src="assets/proof-20261222/fill-slip-light.svg" width="1600" alt="10 shares filled for $1,004. The remaining 20 are unfilled.">
+</picture>
+
+[Choose a game →](#games)
+
+</details>
+
+<details>
+<summary>C　30 shares</summary>
+
+**Check the second offer.** At $101, those 20 shares cost fifty cents more per share than your limit allows.
+
+</details>
+
+<a name="games"></a>
+
+## Keep playing
+
+**[Learn finance English in pairs →](https://kachi-duo.vercel.app/)** · [Source](https://github.com/cookabc/Kachi)
 
 <a href="https://kachi-duo.vercel.app/">
 <picture>
@@ -39,13 +121,7 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 </picture>
 </a>
 
-<a name="kachi-game"></a>
-
-## Kachi 交易街
-
-**Six stops, three tickets at every one.** An original, fictional investing game played with $10,000 of virtual money: split it into pockets, read limit orders and earnings, buy a call option and ride a leverage coaster — then keep your wallet above the risk line. Each stop hands you a receipt and a stamp; the night market, post-office letters and stamp album sit alongside the six commissions. No account, no real money, no investment advice.
-
-**[Play Kachi 交易街 →](https://kachi-game.vercel.app/)** · [Source](https://github.com/cookabc/kachi-game)
+**[Start in practice mode →](https://kachi-game.vercel.app/?seed=1042&tier=practice)** · [Standard mode](https://kachi-game.vercel.app/) · [Source](https://github.com/cookabc/kachi-game)
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
@@ -56,7 +132,7 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 </picture>
 </a>
 
-Six stops along a fictional street · three tickets per stop, a receipt and a stamp for every commission · night market, leverage coaster and post-office letters · Chinese interface, runs in the browser with no install.
+Take $10,000 in play money through six stops. Pick one of three tickets at each stop, then compare the other two on your receipt. Chinese interface, no account or install. Fictional scenarios only, no real money or investment advice.
 
 <a href="https://kachi-game.vercel.app/">
 <picture>

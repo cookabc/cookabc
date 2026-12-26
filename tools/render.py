@@ -423,48 +423,79 @@ def colophon(s, y, items, mobile=False):
     return y + 92
 
 
+def market_cards(s, x, y, scale):
+    """Two hand-set word cards, sharing one chart reflected across the price axis."""
+    paper, ink = s.t["paper"], s.t["ink"]
+    s.add(f'<g transform="translate({x} {y}) scale({scale})">')
+    for n, (word, plate, angle) in enumerate([("RALLY", "a", -13), ("SELLOFF", "b", 11)]):
+        colour = s.t[plate]
+        s.add(f'<g transform="translate({28 + n * 224} {24 + n * 24}) rotate({angle} 132 170)">')
+        s.add(f'<rect x="10" y="12" width="264" height="340" rx="18" fill="{ink}"/>')
+        s.add(f'<rect width="264" height="340" rx="18" fill="{paper}" stroke="{ink}" stroke-width="6"/>')
+        s.add(f'<rect x="15" y="15" width="234" height="79" rx="8" fill="{colour}"/>')
+        s.fill(LABEL.path(word, 51, 132, 73, "middle"), "paper")
+        for k in range(5):
+            s.rule(21, 122 + k * 37, 242, 122 + k * 37, plate, 1.4, ' opacity=".36"')
+        for k, level in enumerate((0, 31, 17, 69, 57, 88, 114)):
+            cx = 34 + k * 32
+            cy = 139 + level if n else 253 - level
+            s.rule(cx, cy - 26, cx, cy + 26, plate, 4)
+            s.add(f'<rect x="{cx - 10}" y="{cy - 15}" width="20" height="30" fill="{colour}"/>')
+        s.rule(15, 294, 249, 294, "ink", 2, ' stroke-dasharray="7 6"')
+        s.fill(PIXEL.path("02 / DOWN" if n else "01 / UP", 21, 22, 324), "ink")
+        s.add('</g>')
+    # Coin with a milled edge and the same K as the game pass.
+    for dx, dy, tone in [(5, 8, ink), (0, 0, paper)]:
+        s.add(f'<circle cx="{229+dx}" cy="{333+dy}" r="63" fill="{tone}" stroke="{ink}" stroke-width="5"/>')
+    s.add(f'<circle cx="229" cy="333" r="52" fill="none" stroke="{ink}" stroke-width="5" stroke-dasharray="5 5"/>')
+    s.fill(DISPLAY.path("K", 78, 229, 361, "middle"), "ink")
+    for px, py, r, tone in [(5, 11, 28, "b"), (348, 0, 21, "a"), (515, 349, 26, "a")]:
+        s.fill(f"M{px} {py-r} q3 {r-3} {r} {r} q-{r-3} 3 -{r} {r} q-3 -{r-3} -{r} -{r} q{r-3} -3 {r} -{r}Z", tone)
+    s.add('</g>')
+
+
+def trading_floor(s, mobile):
+    """An engraved radial fan behind the two cards and a punched ticket edge."""
+    import math
+
+    cx, cy = (400, 513) if mobile else (1237, 297)
+    base = 566 if mobile else 446
+    height = 892 if mobile else 665
+    s.fill(f"M0 {base}H{s.w}V{height}H0Z", "ink")
+    for n in range(64):
+        angle = n * math.pi / 32
+        radius = 257 if mobile else 279
+        def point(a):
+            return f"{cx + radius*math.cos(a):.1f} {cy + radius*math.sin(a):.1f}"
+        s.fill(f"M{cx} {cy}L{point(angle)}L{point(angle+.053)}Z", "b" if n % 4 else "a",
+               ' opacity=".36"')
+    for x in range(20, s.w, 40):
+        s.add(f'<circle cx="{x}" cy="{height}" r="9" fill="{s.t["paper"]}"/>')
+
+
 def masthead(directory, theme, mobile=False):
     w = 800 if mobile else 1600
-    s = Sheet(
-        w,
-        0,
-        theme,
-        "cookabc — two ways to learn finance by doing",
-        "The name cookabc printed in two inks, blue and red, a few pixels out of register so the "
-        "overprint shows. On load the two plates slide in from opposite sides and land almost "
-        "together. Beneath: two ways to learn finance by doing, and the two products it names.",
-    )
+    s = Sheet(w, 0, theme, "cookabc — two ways to learn finance by doing",
+              "Two words from the market, rally and selloff. A rising blue chart and a falling red "
+              "chart overlap behind a Kachi coin, beside the two-colour cookabc print.")
     s.style.append(MOTION)
+    trading_floor(s, mobile)
+    s.fill(PIXEL.path("MARKET NOTES   /   01 + 02", 27, MARGIN, 64), "ink")
+    s.rule(MARGIN, 85, 730 if mobile else 900, 85, "ink", 2)
+    size = (650 if mobile else 832) / DISPLAY.width("cookabc", 1)
+    baseline = 270 if mobile else 326
+    two_plates(s, DISPLAY.path("cookabc", size, MARGIN, baseline), offset=3, animate=True)
     if mobile:
-        top = slug(s, "TWO-PLATE PROOF", "2026·12")
+        market_cards(s, 143, 325, .97)
+        s.fill(LABEL.path("LEARN FINANCE BY DOING.", 52, 400, 788, "middle"), "paper")
+        s.fill(PIXEL.path("读懂涨跌 · 试下第一单", 33, 400, 848, "middle"), "paper")
+        s.h = 896
     else:
-        top = slug(s, "COOKABC · TWO-PLATE PROOF", None)
-        s.swatches(w - MARGIN - 196, 74)
-    s.press_ruler(MARGIN, w - MARGIN, top)
-    size = (w - 2 * MARGIN) / DISPLAY.width("cookabc", 1)
-    baseline = top + 30 + size * 0.74
-    two_plates(s, DISPLAY.path("cookabc", size, MARGIN, baseline), offset=4 if not mobile else 3, animate=True)
-    y = baseline + (54 if not mobile else 44)
-    s.rule(MARGIN, y, w - MARGIN, y, ink="ink", width=2)
-    if mobile:
-        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE", 36, MARGIN, y + 60), "ink")
-        s.fill(LABEL.path("BY DOING.", 36, MARGIN, y + 104), "ink")
-        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, MARGIN, y + 158), "a")
-        s.target(w - MARGIN - 20, y + 88)
-        bottom = colophon(s, y + 198, [
-            ("01 · KACHI", "FINANCE ENGLISH IN PAIRS"),
-            ("02 · KACHI 交易街", "SIX STOPS · PLAYED FOR STAMPS"),
-        ], mobile=True)
-    else:
-        s.fill(LABEL.path("TWO WAYS TO LEARN FINANCE BY DOING.", 44, MARGIN, y + 70), "ink")
-        s.fill(PIXEL.path("两件边做边学的财经小工具", s.slug, w - MARGIN - 86, y + 66, "end"), "a")
-        s.target(w - MARGIN - 20, y + 56)
-        bottom = colophon(s, y + 126, [
-            ("01 · KACHI", "FINANCE ENGLISH IN CONFUSION PAIRS"),
-            ("02 · KACHI 交易街", "SIX STOPS · $10,000 IN VIRTUAL MONEY"),
-            ("THE PRESS", "TWO INKS · ONE SHEET · NO THIRD"),
-        ])
-    s.finish(bottom + (42 if not mobile else 36))
+        market_cards(s, 960, 111, 1.06)
+        s.fill(LABEL.path("LEARN FINANCE BY DOING.", 66, MARGIN, 534), "paper")
+        s.fill(PIXEL.path("读懂涨跌 · 试下第一单", 35, MARGIN, 600), "paper")
+        s.fill(PIXEL.path("KACHI  /  TRADING STREET", 27, 1520, 622, "end"), "paper")
+        s.h = 670
     write(directory, f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
@@ -917,10 +948,92 @@ def screens(directory, name, host, theme, mobile=False):
 # ---------------------------------------------------------------- run
 
 
+def challenge(directory, theme, mobile, order):
+    """A strip of market data. Keep the question and answers in accessible Markdown."""
+    width = 800 if mobile else 1600
+    height = 374 if mobile else 336
+    name = "order-book" if order else "news-tape"
+    title = "Limit order" if order else "Read a headline"
+    desc = ("Limit $100.50, 30 shares. Offers at $100.40 and $101." if order
+            else "A six percent fall from 100 to 94, illustrated as a falling line.")
+    s = Sheet(width, height, theme, title, desc)
+    ink = s.t["ink"]
+    paper = s.t["paper"]
+    s.add(f'<rect width="{width}" height="{height}" rx="20" fill="{ink}"/>')
+    s.fill(PIXEL.path("02  /  LIMIT ORDER" if order else "01  /  MARKET NEWS", 28, 46, 62), "paper")
+    s.fill(LABEL.path("$100.50" if order else "-6%", 96 if mobile else 124, 40, 176 if mobile else 221), "paper")
+    s.fill(PIXEL.path("30 SHARES" if order else "100  →  94", 29, 46, 224 if mobile else 283), "paper")
+    start = 430 if mobile else 620
+    right = width - 50
+    if order:
+        for i, (price, amount) in enumerate([("100.40", 10), ("101.00", 20)]):
+            y = 119 + i * 87
+            s.fill(LABEL.path(price, 43, start, y), "paper")
+            s.fill(PIXEL.path(str(amount), 32, right, y, "end"), "paper")
+            s.rule(start, y + 21, right, y + 21, "paper", 5, ' opacity=".22"')
+            s.rule(start, y + 21, start + (right - start) * amount / 20, y + 21, "a" if i == 0 else "b", 12)
+        s.fill(PIXEL.path("ASK / USD", 24, start, 60), "paper")
+        s.fill(PIXEL.path("QTY", 24, right, 60, "end"), "paper")
+    else:
+        for i in range(5):
+            s.rule(start, 70 + i * 44, right, 70 + i * 44, "paper", 1.5, ' opacity=".38" stroke-dasharray="6 6"')
+        levels = [0, 28, 8, 58, 67, 42, 94, 130, 110, 166, 146, 176]
+        path = " ".join(f"{start + (right-start)*i/(len(levels)-1):.1f},{70+y}" for i,y in enumerate(levels))
+        s.add(f'<polygon points="{start},267 {path} {right},267" fill="{s.t["b"]}" opacity=".23"/>')
+        s.add(f'<polyline points="{path}" stroke="{s.t["b"]}" stroke-width="10" stroke-linejoin="round" fill="none"/>')
+        s.add(f'<circle cx="{right}" cy="246" r="12" fill="{paper}"/>')
+    if mobile:
+        s.rule(46, 293, right, 293, "paper", 1.5)
+        s.fill(PIXEL.path("LIMIT / PRICE × QUANTITY" if order else "RALLY  /  SELLOFF", 28, 46, 344), "paper")
+    write(directory, f"{name}{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+
+
+def answer_slip(directory, theme, mobile, order):
+    """A tear-off answer key. Only exposed when the matching answer is open."""
+    width = 800 if mobile else 1600
+    height = 312 if mobile else 230
+    name = "fill-slip" if order else "word-slip"
+    title = "Partial fill" if order else "Headline decoded"
+    desc = ("10 shares filled at $100.40. 20 unfilled at the $100.50 limit." if order
+            else "A rally sends prices up. A selloff sends prices down.")
+    s = Sheet(width, height, theme, title, desc)
+    split = width - (177 if mobile else 268)
+    for x in range(0, width, 32):
+        s.rule(x, 6, x+16, 6, "ink", 3)
+        s.rule(x, height-6, x+16, height-6, "ink", 3)
+    s.rule(split, 12, split, height-12, "ink", 2, ' stroke-dasharray="6 6"')
+    x, y = (width+split)//2, height//2
+    s.add(f'<g transform="rotate(-12 {x} {y})">')
+    for r, line in [(70, 6), (60, 2)]:
+        s.add(f'<circle cx="{x}" cy="{y}" r="{r}" stroke="{s.t["b"]}" stroke-width="{line}" fill="none"/>')
+    s.fill(LABEL.path("02" if order else "01", 62, x, y+22, "middle"), "b")
+    s.add("</g>")
+    if order:
+        entries = [("10 × $100.40", "$1,004"), ("20 × $101.00", "NO FILL")]
+    else:
+        entries = [("RALLY", "ROSE"), ("SELLOFF", "FELL")]
+    for i, (label, result) in enumerate(entries):
+        y = (103 if mobile else 86) + i*(133 if mobile else 95)
+        start = 44 if order else 136
+        size = 49 if mobile else 70
+        s.fill(LABEL.path(label, size, start, y), "ink")
+        s.fill(LABEL.path(result, size, split-38, y, "end"), "a" if not i else "b")
+        if not order:
+            s.add(f'<g transform="translate(79 {y-18}) scale(1 {1 if i else -1})">')
+            s.fill("M-8 -30H8V5H32L0 34L-32 5H-8Z", "b" if i else "a")
+            s.add("</g>")
+    s.rule(36, height/2, split-36, height/2, "ink", 1.6)
+    write(directory, f"{name}{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+
+
 def render(directory):
     for theme in THEMES:
         for mobile in (False, True):
             masthead(directory, theme, mobile)
+            challenge(directory, theme, mobile, False)
+            challenge(directory, theme, mobile, True)
+            answer_slip(directory, theme, mobile, False)
+            answer_slip(directory, theme, mobile, True)
             kachi(directory, theme, mobile)
             kachi_game(directory, theme, mobile)
             screens(directory, "kachi", "kachi-duo.vercel.app", theme, mobile)

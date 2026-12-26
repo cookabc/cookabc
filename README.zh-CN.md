@@ -4,20 +4,102 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-dark.svg">
-  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc，用蓝、红两种油墨套印，故意错开一点版，旁边有墨色条、套准标和三栏版权记。两件边做边学的财经小工具。">
+  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="双色套印的 cookabc 和一枚 Kachi 硬币。两张词卡上，蓝色 rally 向上，红色 selloff 向下。">
 </picture>
 
-你好，我是 **cookabc**。我做边做边学的财经小工具：Kachi 把容易搞混的财经英语词成对来教，Kachi 交易街把投资抉择变成六站小游戏。
+我是 **cookabc**，做了两款可以边玩边学的财经小工具。
 
-[Kachi](#kachi) · [Kachi 交易街](#kachi-game)
+| | 先试一道题 | 直接开始 |
+|---|---|---|
+| **Kachi** | [读懂一个标题](#kachi) | [学财经英语 →](https://kachi-duo.vercel.app/) |
+| **交易街** | [试下一笔限价单](#kachi-game) | [用虚拟资金闯关 →](https://kachi-game.vercel.app/?seed=1042&tier=practice) |
 
 <a name="kachi"></a>
 
-## Kachi
+## 01　Kachi
 
-**财经英语，成对来学。** 财经标题里错一个词，整条消息的意思就反了。所以每个词都和最容易混淆的「双胞胎」一起出现，每道题都要靠分清两者才能答对。
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/news-tape-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-dark.svg">
+  <img src="assets/proof-20261222/news-tape-light.svg" width="1600" alt="模拟行情从 100 跌至 94，跌幅为 6%。">
+</picture>
 
-**[开始玩 Kachi →](https://kachi-duo.vercel.app/)** · [源码](https://github.com/cookabc/Kachi)
+**标题填空**　A wave of selling sent shares down 6% in a broad **_____**.
+
+点开你选的词，看标题里藏着什么线索。
+
+<details>
+<summary>A　rally</summary>
+
+**再看一眼 down 6%。** rally 表示价格回升。换成 *Shares rose 6% in a broad rally* 就说得通了。
+
+</details>
+
+<details>
+<summary>B　selloff</summary>
+
+**答对了。** selling 和 down 6% 同时出现，说明抛售压低了股价。selloff 在这里是名词。
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/word-slip-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/word-slip-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/word-slip-dark.svg">
+  <img src="assets/proof-20261222/word-slip-light.svg" width="1600" alt="rally 对应 rose，selloff 对应 fell。">
+</picture>
+
+[下一题，限价下单 →](#kachi-game)
+
+</details>
+
+<a name="kachi-game"></a>
+
+## 02　Kachi 交易街
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-book-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-book-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-book-dark.svg">
+  <img src="assets/proof-20261222/order-book-light.svg" width="1600" alt="模拟买单限价 100.50 美元，想买 30 股。卖盘 100.40 美元有 10 股，101 美元有 20 股。">
+</picture>
+
+**第二站 · 限价下单**　你想买 30 股，每股最多出 100.50 美元。卖盘第一档有 10 股，单价 100.40 美元。下一档有 20 股，单价 101 美元。现在能买到几股？
+
+<details>
+<summary>A　0 股</summary>
+
+**第一档可以成交。** 限价是愿意支付的最高价，100.40 美元比上限低 0.10 美元。
+
+</details>
+
+<details>
+<summary>B　10 股</summary>
+
+**答对了。** 成交 10 股，花费 1,004 美元。剩下 20 股暂未成交。遵守限价就能拿到这一站的印章。
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/fill-slip-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/fill-slip-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/fill-slip-dark.svg">
+  <img src="assets/proof-20261222/fill-slip-light.svg" width="1600" alt="10 股成交，花费 1,004 美元。另 20 股未成交。">
+</picture>
+
+[选一款继续玩 →](#games)
+
+</details>
+
+<details>
+<summary>C　30 股</summary>
+
+**还差第二档。** 另外 20 股每股要 101 美元，超出限价 0.50 美元。
+
+</details>
+
+<a name="games"></a>
+
+## 继续玩
+
+**[开始学财经英语 →](https://kachi-duo.vercel.app/)** · [源码](https://github.com/cookabc/Kachi)
 
 <a href="https://kachi-duo.vercel.app/">
 <picture>
@@ -39,13 +121,7 @@
 </picture>
 </a>
 
-<a name="kachi-game"></a>
-
-## Kachi 交易街
-
-**六站，每站三张票。** 一款原创虚构的投资交易游戏：带着一万美元虚拟资金，把钱分进几个口袋，看限价下单和财报估值，买一张看涨期权、坐一趟杠杆过山车，最后守住钱包的风险线。每站交票后拿到票据和印章；六站之外还有夜市、邮局来信和集邮册。不用账号、不用真钱，也不构成投资建议。
-
-**[开始玩 Kachi 交易街 →](https://kachi-game.vercel.app/)** · [源码](https://github.com/cookabc/kachi-game)
+**[从新手档出发 →](https://kachi-game.vercel.app/?seed=1042&tier=practice)** · [标准档](https://kachi-game.vercel.app/) · [源码](https://github.com/cookabc/kachi-game)
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
@@ -56,7 +132,7 @@
 </picture>
 </a>
 
-六站虚构街道 · 每站三张票，完成委托拿到票据和一枚章 · 夜市、杠杆过山车和邮局来信 · 中文界面，打开浏览器就能玩，无需安装。
+带着 10,000 美元虚拟资金走过六站，每站从三张票里选一张。结算时可以对照另外两张票，看看哪一步改变了结果。中文界面，无需安装或注册。游戏不涉及真钱，不构成投资建议。
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
