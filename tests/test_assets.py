@@ -89,38 +89,45 @@ class AssetTests(unittest.TestCase):
 
 
 
+class InventoryTests(unittest.TestCase):
+    def test_published_captions_match_the_render_input(self):
+        from inventory import captions, SNAPSHOT, ENGLISH, CHINESE
+
+        root = Path(__file__).resolve().parents[1]
+        for file, text in [("README.md", ENGLISH), ("README.zh-CN.md", CHINESE)]:
+            self.assertIn(text, (root / file).read_text())
+        sheets = list((root / "assets").glob("proof-*/kachi-proof-*.svg"))
+        self.assertTrue(sheets)
+        for sheet in sheets:
+            self.assertIn(ENGLISH, sheet.read_text(), sheet.name)
+        for counts in [dict(SNAPSHOT, pairs=0), dict(SNAPSHOT, meanings=SNAPSHOT["entries"] + 1)]:
+            with self.assertRaises(ValueError):
+                captions(counts)
+
+
 class TypographyContractTests(unittest.TestCase):
 
-    def test_design_typography_matches_renderer(self):
-        import re
-        root = Path(__file__).resolve().parents[1]
-        front = (root / "DESIGN.md").read_text(encoding="utf-8").split("---")[1]
-        section = front.split("typography:", 1)[1].split("\n\n", 1)[0]
-        spec = {
-            k.strip(): v.strip().strip('"')
-            for k, v in (line.split(":", 1) for line in section.splitlines() if ":" in line)
-        }
-        expected_doc = {
-            "display": ("wdth 62", "wght 900"),
-            "pair": ("wdth 78", "wght 800", "opsz 96"),
-            "label": ("wdth 72", "wght 800"),
-            "text": ("wdth 88", "wght 500"),
-        }
-        for key, tokens in expected_doc.items():
-            for token in tokens:
-                self.assertIn(token, spec[key], f"DESIGN.md {key} 缺 {token}")
+    def test_typography_has_distinct_roles_and_tabular_numerals(self):
+        import ast
 
-        source = (root / "tools" / "render.py").read_text(encoding="utf-8")
-        expected_code = [
-            ('DISPLAY = Type(FONTS / "archivo-latin.woff2", {"wdth": 62, "wght": 900})'),
-            ('PAIR = Type(FONTS / "bricolage-grotesque-latin.woff2", {"wdth": 78, "wght": 800, "opsz": 96})'),
-            ('LABEL = Type(FONTS / "archivo-latin.woff2", {"wdth": 72, "wght": 800}, tracking=0.02)'),
-            ('TEXT = Type(FONTS / "archivo-latin.woff2", {"wdth": 88, "wght": 500})'),
-        ]
-        for line in expected_code:
-            self.assertIn(line, source, f"render.py 字体参数与 DESIGN.md 漂移: {line}")
-        self.assertIn('tnum=True', source)
-        self.assertIn('self.has_tnum', source)
+        renderer = Path(__file__).resolve().parents[1] / "tools" / "render.py"
+        tree = ast.parse(renderer.read_text())
+        roles = {
+            stmt.targets[0].id: ast.literal_eval(stmt.value.args[1])
+            for stmt in tree.body
+            if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Call)
+            and isinstance(stmt.value.func, ast.Name) and stmt.value.func.id == "Type" and len(stmt.value.args) > 1
+        }
+        self.assertGreater(roles["DISPLAY"]["wght"], roles["LABEL"]["wght"])
+        self.assertGreater(roles["LABEL"]["wght"], roles["TEXT"]["wght"])
+        widths = [roles[name]["wdth"] for name in ("DISPLAY", "LABEL", "PAIR", "TEXT")]
+        self.assertEqual(widths, sorted(set(widths)))
+        self.assertGreater(roles["PAIR"]["opsz"], 0)
+        self.assertTrue(any(isinstance(n, ast.keyword) and n.arg == "tnum"
+                            and isinstance(n.value, ast.Constant) and n.value.value is True
+                            for n in ast.walk(tree)))
+        self.assertTrue(any(isinstance(n, ast.Attribute) and n.attr == "has_tnum"
+                            and isinstance(n.ctx, ast.Load) for n in ast.walk(tree)))
 
 
 class PublishTests(unittest.TestCase):

@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
@@ -28,9 +26,7 @@ The personal profile supports light and dark artwork, phone-width variants, and 
 
 Name: cookabc. Statement: "Two ways to learn finance by doing." The presentation features only Kachi and Kachi 交易街. Ark Pixel lettering stays as the printer's-annotation voice. One animated moment only. The Studio profile has a separate, cinematic game identity and must not inherit this system.
 
-## Evidence on Hand
-
-Live captures of kachi-duo.vercel.app and kachi-game.vercel.app, product copy and counts from cookabc/Kachi and cookabc/kachi-game. English and Chinese profile editions. Counts and copy must be re-checked against the repositories whenever the products change.
+Recheck claims against the original work before republishing.
 
 ## Product Principles
 

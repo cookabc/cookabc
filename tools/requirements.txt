@@ -1,3 +1,5 @@
-fonttools[woff]==4.*
-uharfbuzz
-pillow
+brotli==1.2.1
+fonttools==4.69.1
+pillow==13.0.0
+uharfbuzz==0.57.0
+zopfli==0.4.3

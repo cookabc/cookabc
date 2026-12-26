@@ -3,6 +3,7 @@
 import io
 import json
 from publish import build_artwork
+from inventory import ENGLISH, FIRST_LINE, SECOND_LINE
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -696,7 +697,7 @@ def kachi(directory, theme, mobile=False):
         "Kachi: the pair rally / selloff set large, rally in blue and selloff in red. "
         f"The trick: {KACHI_TRICK} More pairs from the course: "
         + ", ".join(f"{a} / {b}" for a, b in KACHI_PAIRS)
-        + ". 8 packs, 281 entries (244 distinct meanings), 167 confusion pairs, 159 lessons, 2,032 prompts."
+        + ". " + ENGLISH
     )
     w = 800 if mobile else 1600
     s = Sheet(w, 0, theme, "Kachi — rally / selloff", desc)
@@ -764,8 +765,8 @@ def kachi(directory, theme, mobile=False):
             ry += row_h
         end_y = ry - row_h + 26
         s.rule(MARGIN, end_y, w - MARGIN, end_y, ink="ink", width=1.5)
-        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS", s.slug, MARGIN, end_y + 54, tnum=True), "ink")
-        s.fill(PIXEL.path("159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, end_y + 96, tnum=True), "ink")
+        s.fill(PIXEL.path(FIRST_LINE, s.slug, MARGIN, end_y + 54, tnum=True), "ink")
+        s.fill(PIXEL.path(SECOND_LINE, s.slug, MARGIN, end_y + 96, tnum=True), "ink")
         end_y += 96
     else:
         right_w = w - MARGIN - right_x
@@ -789,7 +790,7 @@ def kachi(directory, theme, mobile=False):
         body_end = max(left_bottom, right_bottom)
         end_y = body_end + 26
         s.rule(MARGIN, end_y, w - MARGIN, end_y, ink="ink", width=1.5)
-        s.fill(PIXEL.path("8 PACKS · 281 ENTRIES · 167 PAIRS · 159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, end_y + 54, tnum=True), "ink")
+        s.fill(PIXEL.path(FIRST_LINE + " · " + SECOND_LINE, s.slug, MARGIN, end_y + 54, tnum=True), "ink")
         s.swatches(w - MARGIN - 196, end_y + 34)
         end_y += 54
     s.finish(end_y + (54 if not mobile else 44))
