@@ -6,7 +6,9 @@
     "test:capture": "node --test tests/capture.test.mjs",
     "capture": "node tools/capture.mjs",
     "render": ".venv/bin/python tools/render.py",
-    "check": "python3 tools/check_assets.py && python3 -m unittest discover -s tests"
+    "check": "python3 tools/check_assets.py && python3 -m unittest discover -s tests",
+    "maintain": "uv run --no-project --python 3.12 --with-requirements maintenance/requirements.txt python -B maintenance/check.py",
+    "architecture": "uv run --no-project --python 3.12 --with-requirements maintenance/requirements.txt python -B maintenance/check.py --graph"
   },
   "devDependencies": {
     "playwright": "1.66.1"

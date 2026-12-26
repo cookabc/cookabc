@@ -1,0 +1,28 @@
+{
+  "workflow": ".github/workflows/assets.yml",
+  "required": [
+    "package-lock.json",
+    "tests/test_assets.py",
+    "tests/capture.test.mjs",
+    "tools/requirements.txt",
+    "tools/course-snapshot.json",
+    "tools/inventory.py",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "runtime": [],
+  "core": {
+    "tools/check_assets.py": "math|re|struct|sys|xml\\.etree\\.ElementTree|zlib|html\\.parser|pathlib|urllib\\.parse",
+    "tools/publish.py": "shutil|tempfile|pathlib|check_assets"
+  },
+  "published": [
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "vendor": {},
+  "directives": {},
+  "entrypoints": [
+    "tools/render.py",
+    "tools/capture.mjs"
+  ]
+}
