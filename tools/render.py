@@ -3,6 +3,7 @@
 import io
 import json
 from publish import build_artwork
+from street import BOOK, money
 from inventory import ENGLISH, FIRST_LINE, SECOND_LINE
 from pathlib import Path
 
@@ -936,6 +937,40 @@ def answer_slip(directory, theme, mobile, order):
     write(directory, f"{name}{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
+def close_ticket(directory, theme, mobile, ticket):
+    width, height = (820, 344) if mobile else (1600, 206)
+    score = f"{ticket['points']} / {ticket['maxPoints']}"
+    columns = [
+        ("FILLED", str(ticket["filled"])),
+        ("SPENT", money(ticket["spent"])),
+        ("CASH AT CLOSE", money(ticket["cash"])),
+        ("POINTS", score),
+    ]
+    s = Sheet(width, height, theme, ticket["id"], " · ".join(f"{name} {value}" for name, value in columns))
+    tone = "a" if ticket["points"] == ticket["maxPoints"] else "b"
+    s.rule(0, 6, width, 6, "ink", 5, ' stroke-dasharray="16 14"')
+    s.rule(0, height-6, width, height-6, "ink", 5, ' stroke-dasharray="16 14"')
+    if mobile:
+        s.rule(398, 25, 398, height-25, "ink", 3)
+        s.rule(32, 172, width-32, 172, "ink", 2)
+    for i, (name, value) in enumerate(columns):
+        x = 56 + (i % 2)*390 if mobile else [48, 335, 770, 1280][i]
+        y = 66 + 151*(i//2) if mobile else 66
+        if i and not mobile:
+            s.rule(x-48, 34, x-48, height-34, "ink", 2)
+        s.fill(LABEL.path(name, 35, x, y), "ink")
+        s.fill(DISPLAY.path(value, 78 if mobile else 94, x, y+(73 if mobile else 91)), tone if i > 1 else "ink")
+        if i == 0:
+            for j in range(3):
+                ink = tone if ticket["filled"] > j*10 else "rule"
+                path = f"M{x+114+j*43} {y+19}h34v45h-34Z"
+                if ticket["filled"] > j*10:
+                    s.fill(path, ink)
+                else:
+                    s.add(f'<path d="{path}" stroke="{s.t[ink]}" stroke-width="2" fill="none"/>')
+    write(directory, f"{ticket['id']}-close{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+
+
 def render(directory):
     for theme in THEMES:
         for mobile in (False, True):
@@ -946,6 +981,8 @@ def render(directory):
             challenge(directory, theme, mobile, True)
             answer_slip(directory, theme, mobile, False)
             answer_slip(directory, theme, mobile, True)
+            for ticket in BOOK["orders"]:
+                close_ticket(directory, theme, mobile, ticket)
             kachi(directory, theme, mobile)
             kachi_game(directory, theme, mobile)
             screens(directory, "kachi", "kachi-duo.vercel.app", theme, mobile)

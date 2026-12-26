@@ -1,0 +1,51 @@
+{
+  "seed": 72,
+  "tier": "practice",
+  "cash": 905150,
+  "quantity": 30,
+  "limit": 10050,
+  "close": 10060,
+  "offers": [
+    [
+      10040,
+      10
+    ],
+    [
+      10100,
+      20
+    ],
+    [
+      10250,
+      50
+    ]
+  ],
+  "orders": [
+    {
+      "id": "order-limit",
+      "filled": 10,
+      "spent": 100400,
+      "delta": 200,
+      "cash": 905350,
+      "points": 15,
+      "maxPoints": 15
+    },
+    {
+      "id": "order-market",
+      "filled": 30,
+      "spent": 302400,
+      "delta": -600,
+      "cash": 904550,
+      "points": 6,
+      "maxPoints": 15
+    },
+    {
+      "id": "order-wait",
+      "filled": 0,
+      "spent": 0,
+      "delta": 0,
+      "cash": 905150,
+      "points": 6,
+      "maxPoints": 15
+    }
+  ]
+}

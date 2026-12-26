@@ -47,3 +47,31 @@ test('both languages expose two responsive keyboard-operable challenge links', a
         }
     }
 })
+
+test('three keyboard choices reveal separate receipts even with scripts disabled', async t => {
+    const browser = await chromium.launch()
+    t.after(() => browser.close())
+    for (const file of ['README.md','README.zh-CN.md']) {
+        const source = await readFile(new URL('../' + file, import.meta.url), 'utf8')
+        const story = source.split('<a name="closing-bell"></a>')[1].split('<a name="games"></a>')[0]
+        const page = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:640}})
+        await page.route('http://profile.test/**', route => {
+            const path = new URL(route.request().url()).pathname
+            return path === '/'
+                ? route.fulfill({contentType:'text/html', body:'<meta charset=utf-8><style>img{max-width:100%}</style>'+story})
+                : route.fulfill({path:new URL('..'+path, import.meta.url).pathname})
+        })
+        await page.goto('http://profile.test/')
+        assert.equal(await page.locator('details').count(),3)
+        for (const [i,name] of ['limit','market','wait'].entries()) {
+            const choice = page.locator('details').nth(i)
+            await choice.locator('summary').press('Enter')
+            assert.equal(await page.locator('details[open]').count(),i+1)
+            const receipt = choice.locator('img')
+            assert.match(await receipt.getAttribute('src'),new RegExp('order-'+name+'-close-light'))
+            assert.ok((await receipt.boundingBox()).height > 90)
+            assert.match(await receipt.getAttribute('alt'),/9,0/)
+        }
+        await page.close()
+    }
+})

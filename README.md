@@ -11,7 +11,7 @@ I’m **cookabc**. Pick a ticket to try a market puzzle right here.
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="Read a headline and pick the missing word"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="Try placing a limit order"></picture></a></p>
 
-Jump into [Kachi →](https://kachi-duo.vercel.app/)　·　[Trading Street →](https://kachi-game.vercel.app/?seed=1042&tier=practice)
+Jump into [Kachi →](https://kachi-duo.vercel.app/)　·　[Trading Street →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
@@ -32,6 +32,8 @@ Choose a word to check the clues.
 <summary>A　rally</summary>
 
 **Check the direction.** A rally takes prices up. Try *Shares rose 6% in a broad rally.*
+
+[Read the headline again](#kachi)
 
 </details>
 
@@ -69,6 +71,8 @@ Choose a word to check the clues.
 
 **Look at the first offer.** Your limit is the highest price you will pay. $100.40 is ten cents below it.
 
+[Compare the closing balances →](#closing-bell)
+
 </details>
 
 <details>
@@ -83,7 +87,7 @@ Choose a word to check the clues.
   <img src="assets/proof-20261222/fill-slip-light.svg" width="1600" alt="10 shares filled for $1,004. The remaining 20 are unfilled.">
 </picture>
 
-[Choose a game →](#games)
+[Compare the closing balances →](#closing-bell)
 
 </details>
 
@@ -92,7 +96,61 @@ Choose a word to check the clues.
 
 **Check the second offer.** At $101, those 20 shares cost fifty cents more per share than your limit allows.
 
+[Compare the closing balances →](#closing-bell)
+
 </details>
+
+<a name="closing-bell"></a>
+
+## 03　Which ticket wins at the bell?
+
+The owl hands you three tickets. You have **$9,051.50** in play money and the offers above. If the stock closes at **$100.60**, which ticket would you take? Open one, then try another.
+
+<details>
+<summary>A　Keep the limit</summary>
+
+**+$2.00**　You made 20 cents per share. Leaving the other 20 unfilled still earns the stamp.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-limit-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-limit-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-limit-close-dark.svg">
+  <img src="assets/proof-20261222/order-limit-close-light.svg" width="1600" alt="Filled 10 for $1,004.00. Change +$2.00. Balance $9,053.50. Score 15.">
+</picture>
+
+</details>
+
+<details>
+<summary>B　Buy all 30 at market</summary>
+
+**−$6.00**　The first 10 shares made $2. The other 20 lost 40 cents apiece and broke the buyer’s limit.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-market-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-market-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-market-close-dark.svg">
+  <img src="assets/proof-20261222/order-market-close-light.svg" width="1600" alt="Filled 30 for $3,024.00. Change −$6.00. Balance $9,045.50. Score 6.">
+</picture>
+
+</details>
+
+<details>
+<summary>C　Sit this one out</summary>
+
+**$0.00**　Your balance held steady. Passing up the first offer cost you the stamp.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-wait-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-wait-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-wait-close-dark.svg">
+  <img src="assets/proof-20261222/order-wait-close-light.svg" width="1600" alt="Filled 0 for $0.00. Change $0.00. Balance $9,051.50. Score 6.">
+</picture>
+
+</details>
+
+**[Replay run 72 in Trading Street →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)**　Choose 三口袋分开 at the first stop to reach this order at the next one.
+
+[Check the offers](#kachi-game) · [Pick a game](#games)
 
 <a name="games"></a>
 
@@ -120,7 +178,7 @@ Twin teach cards with art, IPA and recorded audio · eight exercise types, from 
 </picture>
 </a>
 
-**[Start in practice mode →](https://kachi-game.vercel.app/?seed=1042&tier=practice)** · [Standard mode](https://kachi-game.vercel.app/) · [Source](https://github.com/cookabc/kachi-game)
+**[Start in practice mode →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)** · [Standard mode](https://kachi-game.vercel.app/) · [Source](https://github.com/cookabc/kachi-game)
 
 <a href="https://kachi-game.vercel.app/">
 <picture>

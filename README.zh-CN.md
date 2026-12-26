@@ -11,7 +11,7 @@
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="读一条新闻，选择涨还是跌"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="试下一笔限价单"></picture></a></p>
 
-直接玩　[财经英语 →](https://kachi-duo.vercel.app/)　·　[交易街 →](https://kachi-game.vercel.app/?seed=1042&tier=practice)
+直接玩　[财经英语 →](https://kachi-duo.vercel.app/)　·　[交易街 →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
@@ -32,6 +32,8 @@
 <summary>A　rally</summary>
 
 **再看一眼 down 6%。** rally 表示价格回升。换成 *Shares rose 6% in a broad rally* 就说得通了。
+
+[重读标题](#kachi)
 
 </details>
 
@@ -69,6 +71,8 @@
 
 **第一档可以成交。** 限价是愿意支付的最高价，100.40 美元比上限低 0.10 美元。
 
+[换张票，看收盘结果 →](#closing-bell)
+
 </details>
 
 <details>
@@ -83,7 +87,7 @@
   <img src="assets/proof-20261222/fill-slip-light.svg" width="1600" alt="10 股成交，花费 1,004 美元。另 20 股未成交。">
 </picture>
 
-[选一款继续玩 →](#games)
+[换张票，看收盘结果 →](#closing-bell)
 
 </details>
 
@@ -92,7 +96,61 @@
 
 **还差第二档。** 另外 20 股每股要 101 美元，超出限价 0.50 美元。
 
+[换张票，看收盘结果 →](#closing-bell)
+
 </details>
+
+<a name="closing-bell"></a>
+
+## 03　收盘铃响，哪张票能赢？
+
+阿知递来三张票。你带着 **$9,051.50** 虚拟资金来到柜台。沿用上面的卖盘，如果收盘价是 **$100.60**，你会选哪张？翻开一张看结局，再换张票试试。
+
+<details>
+<summary>A　守住限价</summary>
+
+**+$2.00**　每股赚 20 美分。剩下的 20 股没买到，委托照样完成。
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-limit-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-limit-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-limit-close-dark.svg">
+  <img src="assets/proof-20261222/order-limit-close-light.svg" width="1600" alt="成交 10 股，花费 $1,004.00。变化 +$2.00，结余 $9,053.50。本关 15 分。">
+</picture>
+
+</details>
+
+<details>
+<summary>B　按市价买足</summary>
+
+**−$6.00**　前 10 股赚了 2 美元，后 20 股每股亏 40 美分。第二档还超过了委托人的上限。
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-market-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-market-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-market-close-dark.svg">
+  <img src="assets/proof-20261222/order-market-close-light.svg" width="1600" alt="成交 30 股，花费 $3,024.00。变化 −$6.00，结余 $9,045.50。本关 6 分。">
+</picture>
+
+</details>
+
+<details>
+<summary>C　今天先不买</summary>
+
+**$0.00**　钱袋没变。第一档本来就在限价内，错过它也会丢掉印章。
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-wait-close-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-wait-close-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-wait-close-dark.svg">
+  <img src="assets/proof-20261222/order-wait-close-light.svg" width="1600" alt="成交 0 股，花费 $0.00。变化 $0.00，结余 $9,051.50。本关 6 分。">
+</picture>
+
+</details>
+
+**[去交易街重玩第 72 局 →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)**　第一站选「三口袋分开」，第二站就能遇见这张委托。
+
+[回到题面](#kachi-game) · [选一款继续玩](#games)
 
 <a name="games"></a>
 
@@ -120,7 +178,7 @@
 </picture>
 </a>
 
-**[从新手档出发 →](https://kachi-game.vercel.app/?seed=1042&tier=practice)** · [标准档](https://kachi-game.vercel.app/) · [源码](https://github.com/cookabc/kachi-game)
+**[从新手档出发 →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)** · [标准档](https://kachi-game.vercel.app/) · [源码](https://github.com/cookabc/kachi-game)
 
 <a href="https://kachi-game.vercel.app/">
 <picture>
