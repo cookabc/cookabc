@@ -44,7 +44,6 @@ test('a failed last view preserves every existing capture', async t => {
     fail = true
     await assert.rejects(run(), /kachi-game-desktop: HTTP 503/)
     assert.deepEqual(await read(), original)
-    // The next successful batch replaces every view, including the fourth.
     await run()
     const updated = await read()
     updated.forEach((bytes, i) => assert.ok(!bytes.equals(original[i])))

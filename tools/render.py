@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Render the profile artwork: a two-plate risograph proof.
-
-Every colour on the sheet is one of two inks, or the overprint where they
-cross. Type is converted to outlines so the SVGs look the same everywhere and
-carry no font files. Screens are composed from real captures in .capture/
-(run `node tools/capture.mjs` first).
-
-    python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
-    .venv/bin/python tools/render.py
-"""
 
 import io
 import json
@@ -27,7 +17,6 @@ CAPTURE = ROOT / ".capture"
 FONTS = ROOT / "tools" / "fonts"
 PIXEL_FONT = ROOT / "assets" / "ark-pixel-12px-proportional-latin.woff2"
 
-# ---------------------------------------------------------------- inks
 
 
 def hexrgb(value):
@@ -46,8 +35,6 @@ def screen(a, b):
     return rgbhex([255 - (255 - x) * (255 - y) / 255 for x, y in zip(hexrgb(a), hexrgb(b))])
 
 
-# Light: riso Blue and Bright Red on uncoated white; ink = their overprint.
-# Dark: the same two plates screen-printed on black stock.
 THEMES = {
     "light": {"paper": "#f5f3ee", "a": "#0068b4", "b": "#f04e5e", "blend": "multiply"},
     "dark": {"paper": "#0f1114", "a": "#3f9bff", "b": "#ff5b6c", "blend": "screen"},
@@ -55,20 +42,14 @@ THEMES = {
 for t in THEMES.values():
     mix = multiply if t["blend"] == "multiply" else screen
     t["ab"] = mix(t["a"], t["b"])
-    # Hairlines and slugs: the overprint, thinned on the paper.
     t["rule"] = t["ab"]
-# Body text: the overprint on white stock; on black stock a warm paper white,
-# because two light inks overprinted read lavender, not black.
 THEMES["light"]["ink"] = THEMES["light"]["ab"]
 THEMES["dark"]["ink"] = "#ece6dc"
-# Two light inks screened together on black go lavender, so the dark sheet
-# carries a third, key plate in paper white over the overlap instead.
 THEMES["dark"]["ab"] = "#ece6dc"
 THEMES["dark"]["key"] = True
 THEMES["dark"]["rule"] = "#5d5a63"
 
 
-# ---------------------------------------------------------------- type
 
 
 def _face(path):
@@ -80,7 +61,6 @@ def _face(path):
 
 
 class Type:
-    """A shaped, outlined voice: one font file at one variation instance."""
 
     def __init__(self, path, variations=None, tracking=0.0):
         self.face, self.blob = _face(path)
@@ -102,8 +82,6 @@ class Type:
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
-        # 数字统计行要等宽（tnum）：Archivo / Bricolage 带这个特性。
-        # Ark Pixel 的数字本来就是等宽 600，没有 tnum 也不塌，缺特性时直接跳过。
         features = {"tnum": True} if tnum and self.has_tnum else None
         hb.shape(self.font, buf, features)
         return buf.glyph_infos, buf.glyph_positions
@@ -149,7 +127,6 @@ PAIR = Type(FONTS / "bricolage-grotesque-latin.woff2", {"wdth": 78, "wght": 800,
 PIXEL = Type(PIXEL_FONT)
 
 
-# ---------------------------------------------------------------- sheet furniture
 
 
 class Sheet:
@@ -157,7 +134,6 @@ class Sheet:
         self.w, self.h, self.t = width, height, THEMES[theme]
         self.title, self.desc = title, desc
         self.style, self.body = [], []
-        # Phone sheets render at ~0.45x, so their small type is set larger.
         self.slug = 24 if width >= 1600 else 30
 
     def add(self, markup):
@@ -174,7 +150,6 @@ class Sheet:
         )
 
     def crops(self, inset=34, length=22):
-        """Crop marks at the four trim corners, off the live area."""
         w, h, i, n = self.w, self.h, inset, length
         for cx, sx in ((i, -1), (w - i, 1)):
             for cy, sy in ((i, -1), (h - i, 1)):
@@ -182,7 +157,6 @@ class Sheet:
                 self.rule(cx, cy + sy * 6, cx, cy + sy * (6 + n), width=1)
 
     def target(self, x, y, r=11):
-        """A registration target: both plates, so misregistration shows."""
         for ink, dx, dy in (("a", -1.2, -0.8), ("b", 1.2, 0.8)):
             stroke = f'stroke="{self.t[ink]}" stroke-width="1.4" fill="none"'
             self.add(
@@ -192,7 +166,6 @@ class Sheet:
             )
 
     def swatches(self, x, y, size=18, gap=6, labels=True):
-        """Colour bar: plate A, plate B, and their overprint."""
         for i, ink in enumerate(("a", "b", "ab")):
             sx = x + i * (size + gap + (34 if labels else 0))
             self.add(f'<rect x="{sx}" y="{y}" width="{size}" height="{size}" fill="{self.t[ink]}"/>')
@@ -204,12 +177,6 @@ class Sheet:
         self.crops()
 
     def paper_grain(self):
-        """A fine stochastic tooth, printed in both inks at low opacity.
-
-        It stays inside the two-ink palette: every mark is plate A or B,
-        only the amount of paper showing through changes. Kept tiny and
-        deterministic so the SVGs stay diffable and light.
-        """
         marks = [
             (4.2, 5.1, 0.9, "a", 0.12),
             (13.8, 2.4, 0.6, "b", 0.10),
@@ -239,7 +206,6 @@ class Sheet:
         )
 
     def halftone_wedge(self, x, y, cols, rows, cell, ink="a", corner="tr", max_r=3.0):
-        """A halftone fade built from real dots, like a rolled print test."""
         dots = []
         for c in range(cols):
             for r in range(rows):
@@ -259,7 +225,6 @@ class Sheet:
             )
 
     def trend(self, x, y, w, h, up=True, ink="a", width=5, step=0.1):
-        """A hand-plotted price romp: enough zigzag to read as a market, not a vector toy."""
         climb = [(0.0, 0.80), (0.10, 0.65), (0.17, 0.71), (0.28, 0.48),
                  (0.36, 0.55), (0.48, 0.36), (0.57, 0.43), (0.68, 0.25),
                  (0.76, 0.32), (0.87, 0.14), (0.95, 0.18), (1.0, 0.04)]
@@ -291,8 +256,6 @@ class Sheet:
         return pts
 
     def trend_plot(self, x, y, w, h, mobile=False):
-        """Crossing blue-up / red-down market lines with sparse riso halftone and overprint reticle."""
-        # Sparse two-ink riso halftone bands tucked in opposite corners
         step = 18 if not mobile else 16
         dots_a, dots_b = [], []
         cols = int(w // step)
@@ -305,12 +268,10 @@ class Sheet:
                 cy = y + r * step
                 if cx > x + w:
                     continue
-                # Blue dots sit beneath the rising half (right & lower-right)
                 if fx > 0.34 and fy > (0.95 - fx * 0.85):
                     rad = 1.6 * min(1.0, (fx - 0.32) * 1.4)
                     if rad >= 0.5:
                         dots_a.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.2f}"/>')
-                # Red dots sit above the falling half (left & lower-right tail)
                 if fx < 0.62 and fy < (0.18 + fx * 0.72):
                     rad = 1.5 * min(1.0, (0.66 - fx) * 1.4)
                     if rad >= 0.5:
@@ -319,21 +280,17 @@ class Sheet:
             self.add(f'<g fill="{self.t["a"]}" opacity="0.22">{"".join(dots_a)}</g>')
         if dots_b:
             self.add(f'<g fill="{self.t["b"]}" opacity="0.22">{"".join(dots_b)}</g>')
-        # Midline baseline
         self.rule(x, y + h * 0.5, x + w, y + h * 0.5, ink="rule", width=1, extra=' stroke-dasharray="2 6" opacity="0.55"')
         stroke_w = 5 if not mobile else 4.5
         self.trend(x, y, w, h, up=True, ink="a", width=stroke_w)
         self.trend(x, y, w, h, up=False, ink="b", width=stroke_w)
-        # Overprint reticle where the two lines cross (~26% across, midpoint)
         kx, ky = x + w * 0.27, y + h * 0.5
         self.target(kx, ky, r=9)
-        # Clear printed labels at the right end of each line
         lbl_size = 18 if not mobile else 20
         self.fill(PIXEL.path("BUYERS UP", lbl_size, x + w - 28, y + 6, "end"), "a")
         self.fill(PIXEL.path("SELLERS DOWN", lbl_size, x + w - 28, y + h + 8, "end"), "b")
 
     def press_ruler(self, x1, x2, y):
-        """A fine printer's trim gauge along the slug rule."""
         ticks = []
         step = 16
         i = 0
@@ -366,10 +323,7 @@ def write(directory, name, markup):
     (directory / name).write_text(markup, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- masthead
 
-# The one animated moment: the two plates arrive from opposite sides and land
-# a hair out of register. Reduced motion shows the landed state.
 MOTION = (
     ".plate{animation:register 2s cubic-bezier(.16,1,.3,1) .22s both}"
     ".plate-b{animation-name:register-b}"
@@ -382,7 +336,6 @@ MARGIN = 70
 
 
 def slug(s, left, right=None, right_ink="ink"):
-    """Printer's slug: what this sheet is (left) and its number (right)."""
     s.fill(PIXEL.path(left, s.slug, MARGIN, 92), "ink")
     if right:
         s.fill(PIXEL.path(right, s.slug, s.w - MARGIN, 92, "end"), right_ink)
@@ -391,7 +344,6 @@ def slug(s, left, right=None, right_ink="ink"):
 
 
 def two_plates(s, d, offset=3, animate=False):
-    """Print one outline on both plates, offset, overprinting where they meet."""
     for ink, cls, sign in (("a", "plate", -1), ("b", "plate plate-b", 1)):
         inner = f'<path d="{d}" fill="{s.t[ink]}" transform="translate({sign * offset} {sign * offset * 0.6:.1f})"/>'
         if animate:
@@ -402,7 +354,6 @@ def two_plates(s, d, offset=3, animate=False):
 
 
 def colophon(s, y, items, mobile=False):
-    """Three ruled columns of printer's notes at the foot of a sheet."""
     s.rule(MARGIN, y, s.w - MARGIN, y, ink="ink", width=1.5)
     if mobile:
         row = y + 44
@@ -424,7 +375,6 @@ def colophon(s, y, items, mobile=False):
 
 
 def market_cards(s, x, y, scale):
-    """Two hand-set word cards, sharing one chart reflected across the price axis."""
     paper, ink = s.t["paper"], s.t["ink"]
     s.add(f'<g transform="translate({x} {y}) scale({scale})">')
     for n, (word, plate, angle) in enumerate([("RALLY", "a", -13), ("SELLOFF", "b", 11)]):
@@ -444,7 +394,6 @@ def market_cards(s, x, y, scale):
         s.rule(15, 294, 249, 294, "ink", 2, ' stroke-dasharray="7 6"')
         s.fill(PIXEL.path("02 / DOWN" if n else "01 / UP", 21, 22, 324), "ink")
         s.add('</g>')
-    # Coin with a milled edge and the same K as the game pass.
     for dx, dy, tone in [(5, 8, ink), (0, 0, paper)]:
         s.add(f'<circle cx="{229+dx}" cy="{333+dy}" r="63" fill="{tone}" stroke="{ink}" stroke-width="5"/>')
     s.add(f'<circle cx="229" cy="333" r="52" fill="none" stroke="{ink}" stroke-width="5" stroke-dasharray="5 5"/>')
@@ -455,7 +404,6 @@ def market_cards(s, x, y, scale):
 
 
 def trading_floor(s, mobile):
-    """An engraved radial fan behind the two cards and a punched ticket edge."""
     import math
 
     cx, cy = (400, 513) if mobile else (1237, 297)
@@ -499,7 +447,6 @@ def masthead(directory, theme, mobile=False):
     write(directory, f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
-# ---------------------------------------------------------------- proof A: Kachi 交易街
 
 KACHI_GAME_STOPS = [
     ("1", "ALLOCATION", "分配资金", "Broad ETF · single stock · cash"),
@@ -512,7 +459,6 @@ KACHI_GAME_STOPS = [
 
 
 def route_node(s, x, y, label, r=21):
-    """A route stop: paper-filled disc so the route line never crosses the numeral."""
     s.add(
         f'<circle cx="{x}" cy="{y}" r="{r}" fill="{s.t["paper"]}" '
         f'stroke="{s.t["a"]}" stroke-width="2.6"/>'
@@ -521,7 +467,6 @@ def route_node(s, x, y, label, r=21):
 
 
 def register_stamp(s, x, y, n, r=18):
-    """A stamp collected at a stop: two rings slightly out of register."""
     for ink, dx, dy in (("a", -1.1, -0.7), ("b", 1.1, 0.7)):
         s.add(
             f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{r}" fill="none" '
@@ -531,7 +476,6 @@ def register_stamp(s, x, y, n, r=18):
 
 
 def coaster(s, x, y, w, h, risk_y, label=True):
-    """The leverage coaster: the line rides up, tips over and meets the red risk line."""
     pts = [(0.0, 0.86), (0.12, 0.68), (0.2, 0.74), (0.3, 0.44), (0.38, 0.52),
            (0.48, 0.12), (0.56, 0.24), (0.64, 0.08), (0.72, 0.58), (0.8, 0.46),
            (0.9, 0.84), (1.0, 0.90)]
@@ -585,7 +529,6 @@ def kachi_game(directory, theme, mobile=False):
     body = y + 40
 
     if mobile:
-        # The route runs down the left; the notes wrap under each stop's names.
         route_x = MARGIN + 22
         x_text = MARGIN + 58
         geoms = []
@@ -624,14 +567,12 @@ def kachi_game(directory, theme, mobile=False):
             s.fill(LABEL.path(k, 21, inner, ry2), "ink")
             s.fill(TEXT.path(v, 23, inner + 160, ry2), ink)
             ry2 += 30
-        # Coaster + stamps in the right half.
         cx0 = inner + 342
         coaster(s, cx0, box_top + 76, box_w - 382, 78, box_top + 130)
         for i in range(6):
             register_stamp(s, cx0 + 18 + i * 46, box_top + 250, i + 1, r=16)
         body_end = box_top + 294
     else:
-        # Left: the six-stop route. Right: a play-money ledger with coaster & stamps.
         left_end = 1050
         right_x = 1100
         box_w = w - MARGIN - right_x
@@ -698,7 +639,6 @@ def kachi_game(directory, theme, mobile=False):
         s.fill(PIXEL.path("新手 / 标准 / 严格 · 只用虚拟资金", 24, MARGIN, ry3 + 6), "a")
         end_y = ry3 + 12
     else:
-        # Three perforated ticket stubs side by side + swatches tucked on the right
         stub_area = w - 2 * MARGIN - 236
         col_w = stub_area / 3
         for i, (tag, en, zh, ink) in enumerate(stubs):
@@ -716,7 +656,6 @@ def kachi_game(directory, theme, mobile=False):
     write(directory, f"kachi-game-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
-# ---------------------------------------------------------------- proof B: Kachi
 
 KACHI_TRICK = "A rally is buyers pushing prices up; a selloff is sellers pushing them down."
 KACHI_PAIRS = [
@@ -732,7 +671,6 @@ KACHI_PAIRS = [
 
 
 def slash(s, x, base, size):
-    """Kachi's own mark between twins: a red stroke leaning forward."""
     s.add(
         f'<path d="M{x:.1f} {base + size * 0.04:.1f}L{x + size * 0.2:.1f} {base - size * 0.66:.1f}" '
         f'stroke="{s.t["b"]}" stroke-width="{size * 0.085:.1f}" stroke-linecap="round" '
@@ -741,7 +679,6 @@ def slash(s, x, base, size):
 
 
 def fit_pair_size(pairs, width, start, index_gap=0):
-    """Largest Bricolage size whose longest twin pair fits one column."""
     size = start
     while size > 20:
         widest = max(
@@ -788,7 +725,6 @@ def kachi(directory, theme, mobile=False):
     else:
         left_x, left_w = MARGIN, 820
         right_x = 960
-    # ── left: the trick as two colour-coded statements + a crossing price chart
     s.fill(PIXEL.path("THE TRICK", s.slug, left_x, body), "b")
     ly = body + 62
     s.fill(LABEL.path("A RALLY IS", 27, left_x, ly), "ink")
@@ -832,7 +768,6 @@ def kachi(directory, theme, mobile=False):
         s.fill(PIXEL.path("159 LESSONS · 2,032 PROMPTS", s.slug, MARGIN, end_y + 96, tnum=True), "ink")
         end_y += 96
     else:
-        # ── right: an indexed specimen rack of the eight pairs
         right_w = w - MARGIN - right_x
         s.fill(PIXEL.path("MORE PAIRS", s.slug, right_x, body), "ink")
         s.fill(PIXEL.path("08", 21, right_x + right_w, body, "end"), "ink")
@@ -861,7 +796,6 @@ def kachi(directory, theme, mobile=False):
     write(directory, f"kachi-proof{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
-# ---------------------------------------------------------------- screens (raster)
 
 
 def pixel_font(size):
@@ -869,7 +803,6 @@ def pixel_font(size):
 
 
 def plate_frame(canvas, box, theme, offset=5):
-    """Two hairline frames, one per plate, out of register by a few pixels."""
     t = THEMES[theme]
     x0, y0, x1, y1 = box
     layer = Image.new("RGB", canvas.size, t["paper"])
@@ -878,7 +811,6 @@ def plate_frame(canvas, box, theme, offset=5):
     draw.rectangle((x0 + offset, y0 + offset, x1 + offset, y1 + offset), outline=t["b"], width=3)
     blend = ImageChops.multiply if t["blend"] == "multiply" else ImageChops.screen
     paper = Image.new("RGB", canvas.size, t["paper"])
-    # Composite only the frame strokes, keeping what is already on the canvas.
     mask = ImageChops.difference(layer, paper).convert("L").point(lambda v: 255 if v else 0)
     if t["blend"] == "multiply":
         mixed = blend(canvas, layer)
@@ -897,7 +829,6 @@ def crop_marks(draw, size, theme, inset=34, n=22):
 
 
 def screens(directory, name, host, theme, mobile=False):
-    """Unretouched captures, framed by both plates. Desktop and phone sit apart."""
     t = THEMES[theme]
     desktop = Image.open(CAPTURE / f"{name}-desktop.png").convert("RGB")
     phone = Image.open(CAPTURE / f"{name}-phone.png").convert("RGB")
@@ -919,7 +850,6 @@ def screens(directory, name, host, theme, mobile=False):
         W = 1600
         font = pixel_font(24)
         gap = 64
-        # Same height for both, filling the live width between the margins.
         ratio_d = desktop.width / desktop.height
         ratio_p = phone.width / phone.height
         h = round((W - 2 * margin - gap) / (ratio_d + ratio_p))
@@ -945,11 +875,9 @@ def screens(directory, name, host, theme, mobile=False):
     return out
 
 
-# ---------------------------------------------------------------- run
 
 
 def challenge(directory, theme, mobile, order):
-    """A strip of market data. Keep the question and answers in accessible Markdown."""
     width = 800 if mobile else 1600
     height = 374 if mobile else 336
     name = "order-book" if order else "news-tape"
@@ -989,7 +917,6 @@ def challenge(directory, theme, mobile, order):
 
 
 def answer_slip(directory, theme, mobile, order):
-    """A tear-off answer key. Only exposed when the matching answer is open."""
     width = 800 if mobile else 1600
     height = 312 if mobile else 230
     name = "fill-slip" if order else "word-slip"

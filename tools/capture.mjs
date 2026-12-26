@@ -1,5 +1,3 @@
-// Capture the two featured public products from their live sites.
-// Output goes to .capture/ (gitignored); tools/render.py frames it into assets/.
 import { access, mkdtemp, readdir, rename, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
@@ -82,7 +80,6 @@ async function exists(path) {
     }
 }
 
-// A failed fourth capture must never leave three new frames in the published set.
 const previous = OUT + '.previous'
 if (await exists(previous)) throw new Error('Inspect the previous capture before retrying: ' + previous)
 const stage = await mkdtemp(OUT + '.stage-')

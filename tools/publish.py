@@ -1,4 +1,3 @@
-"""Validate a complete build before replacing the published artwork."""
 
 import shutil
 import tempfile
@@ -8,8 +7,6 @@ from check_assets import check
 
 
 def build_artwork(root, output, render):
-    # Keep the backup outside the disposable staging directory so a failed
-    # rollback or interrupted directory rename leaves the old proof recoverable.
     backup = output.with_name("." + output.name + ".previous")
     if backup.exists():
         raise FileExistsError(f"Inspect the previous build before continuing: {backup}")

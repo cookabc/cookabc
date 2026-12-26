@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Check published profile assets and SVG timelines without third-party packages."""
 
 import math
 import re
@@ -52,8 +51,6 @@ def check_file(path):
 
 
 def valid_png(path):
-    # Verify every chunk, including the tail. A truncated file can still have
-    # the right dimensions and signature.
     data = memoryview(path.read_bytes())
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         return False
