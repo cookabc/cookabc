@@ -164,3 +164,17 @@ class PublishTests(unittest.TestCase):
             self.assertEqual((output / "old").read_text(), "previous")
             build_artwork(root, output, render)
             self.assertEqual([item.name for item in output.iterdir()], ["x.svg"])
+
+
+class ProfileNavigationTests(unittest.TestCase):
+    def test_each_challenge_has_a_direct_accessible_ticket(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("README.md", "README.zh-CN.md"):
+            errors, page, _ = profile_contract(root / name)
+            self.assertEqual(errors, [])
+            tickets = [(href, images[-1][1]) for href, images in page.pictures if href and href.startswith("#")]
+            self.assertEqual([href for href, _ in tickets], ["#kachi", "#kachi-game"])
+            for (href, src), expected in zip(tickets, ("headline-pass", "order-pass")):
+                self.assertIn(expected, src)
+                self.assertIn(href[1:], page.anchors)
+            self.assertLess((root / name).read_text().index("headline-pass"), (root / name).read_text().index("<details>"))

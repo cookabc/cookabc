@@ -375,78 +375,60 @@ def colophon(s, y, items, mobile=False):
     return y + 92
 
 
-def market_cards(s, x, y, scale):
-    paper, ink = s.t["paper"], s.t["ink"]
-    s.add(f'<g transform="translate({x} {y}) scale({scale})">')
-    for n, (word, plate, angle) in enumerate([("RALLY", "a", -13), ("SELLOFF", "b", 11)]):
-        colour = s.t[plate]
-        s.add(f'<g transform="translate({28 + n * 224} {24 + n * 24}) rotate({angle} 132 170)">')
-        s.add(f'<rect x="10" y="12" width="264" height="340" rx="18" fill="{ink}"/>')
-        s.add(f'<rect width="264" height="340" rx="18" fill="{paper}" stroke="{ink}" stroke-width="6"/>')
-        s.add(f'<rect x="15" y="15" width="234" height="79" rx="8" fill="{colour}"/>')
-        s.fill(LABEL.path(word, 51, 132, 73, "middle"), "paper")
-        for k in range(5):
-            s.rule(21, 122 + k * 37, 242, 122 + k * 37, plate, 1.4, ' opacity=".36"')
-        for k, level in enumerate((0, 31, 17, 69, 57, 88, 114)):
-            cx = 34 + k * 32
-            cy = 139 + level if n else 253 - level
-            s.rule(cx, cy - 26, cx, cy + 26, plate, 4)
-            s.add(f'<rect x="{cx - 10}" y="{cy - 15}" width="20" height="30" fill="{colour}"/>')
-        s.rule(15, 294, 249, 294, "ink", 2, ' stroke-dasharray="7 6"')
-        s.fill(PIXEL.path("02 / DOWN" if n else "01 / UP", 21, 22, 324), "ink")
-        s.add('</g>')
-    for dx, dy, tone in [(5, 8, ink), (0, 0, paper)]:
-        s.add(f'<circle cx="{229+dx}" cy="{333+dy}" r="63" fill="{tone}" stroke="{ink}" stroke-width="5"/>')
-    s.add(f'<circle cx="229" cy="333" r="52" fill="none" stroke="{ink}" stroke-width="5" stroke-dasharray="5 5"/>')
-    s.fill(DISPLAY.path("K", 78, 229, 361, "middle"), "ink")
-    for px, py, r, tone in [(5, 11, 28, "b"), (348, 0, 21, "a"), (515, 349, 26, "a")]:
-        s.fill(f"M{px} {py-r} q3 {r-3} {r} {r} q-{r-3} 3 -{r} {r} q-3 -{r-3} -{r} -{r} q{r-3} -3 {r} -{r}Z", tone)
-    s.add('</g>')
-
-
-def trading_floor(s, mobile):
-    import math
-
-    cx, cy = (400, 513) if mobile else (1237, 297)
-    base = 566 if mobile else 446
-    height = 892 if mobile else 665
-    s.fill(f"M0 {base}H{s.w}V{height}H0Z", "ink")
-    for n in range(64):
-        angle = n * math.pi / 32
-        radius = 257 if mobile else 279
-        def point(a):
-            return f"{cx + radius*math.cos(a):.1f} {cy + radius*math.sin(a):.1f}"
-        s.fill(f"M{cx} {cy}L{point(angle)}L{point(angle+.053)}Z", "b" if n % 4 else "a",
-               ' opacity=".36"')
-    for x in range(20, s.w, 40):
-        s.add(f'<circle cx="{x}" cy="{height}" r="9" fill="{s.t["paper"]}"/>')
-
-
 def masthead(directory, theme, mobile=False):
-    w = 800 if mobile else 1600
-    s = Sheet(w, 0, theme, "cookabc — two ways to learn finance by doing",
-              "Two words from the market, rally and selloff. A rising blue chart and a falling red "
-              "chart overlap behind a Kachi coin, beside the two-colour cookabc print.")
+    from mascots import exchange
+
+    w, h = (800, 735) if mobile else (1600, 543)
+    s = Sheet(w, h, theme, "cookabc — learn finance by doing",
+              "A hedgehog reads the markets and an owl checks the trading board.")
     s.style.append(MOTION)
-    trading_floor(s, mobile)
-    s.fill(PIXEL.path("MARKET NOTES   /   01 + 02", 27, MARGIN, 64), "ink")
-    s.rule(MARGIN, 85, 730 if mobile else 900, 85, "ink", 2)
-    size = (650 if mobile else 832) / DISPLAY.width("cookabc", 1)
-    baseline = 270 if mobile else 326
-    two_plates(s, DISPLAY.path("cookabc", size, MARGIN, baseline), offset=3, animate=True)
+    margin = 48 if mobile else 65
+    s.fill(PIXEL.path("MARKET NOTES   /   01 + 02", 26, margin, 57), "ink")
+    s.swatches((w if mobile else 920) - margin - 88, 31, 23, 8, labels=False)
+    s.rule(margin, 78, (w if mobile else 920) - margin, 78, "ink", 2)
+    size = (w - 2 * margin if mobile else 802) / DISPLAY.width("cookabc", 1)
+    baseline = 270 if mobile else 314
+    two_plates(s, DISPLAY.path("cookabc", size, margin-4, baseline), offset=4, animate=True)
     if mobile:
-        market_cards(s, 143, 325, .97)
-        s.fill(LABEL.path("LEARN FINANCE BY DOING.", 52, 400, 788, "middle"), "paper")
-        s.fill(PIXEL.path("读懂涨跌 · 试下第一单", 33, 400, 848, "middle"), "paper")
-        s.h = 896
+        exchange(s, LABEL, 94, 330, .90)
     else:
-        market_cards(s, 960, 111, 1.06)
-        s.fill(LABEL.path("LEARN FINANCE BY DOING.", 66, MARGIN, 534), "paper")
-        s.fill(PIXEL.path("读懂涨跌 · 试下第一单", 35, MARGIN, 600), "paper")
-        s.fill(PIXEL.path("KACHI  /  TRADING STREET", 27, 1520, 622, "end"), "paper")
-        s.h = 670
+        s.fill(LABEL.path("LEARN FINANCE BY DOING.", 58, margin, 402), "ink")
+        exchange(s, LABEL, 881, 75, 1)
+    h0 = h - (96 if mobile else 78)
+    s.fill(f"M0 {h0}H{w}V{h}H0Z", "ink")
+    s.fill(PIXEL.path("读懂涨跌 · 试下第一单", 34 if mobile else 29, margin, h-36), "paper")
+    s.fill(PIXEL.path("01 + 02" if mobile else "KACHI    +    TRADING STREET", 28, w-margin, h-36, "end"), "paper")
+    for x in range(20, w, 40):
+        s.add(f'<circle cx="{x}" cy="{h}" r="8" fill="{s.t["paper"]}"/>')
     write(directory, f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
+
+def entry_pass(directory, theme, mobile, order):
+    w, h = (590, 283) if mobile else (800, 170)
+    name = "order-pass" if order else "headline-pass"
+    label, number = ("LIMIT ORDER", "02") if order else ("MARKET NEWS", "01")
+    text = "试下限价单" if order else "读一条新闻"
+    s = Sheet(w, h, theme, label, text)
+    tone = "b" if order else "a"
+    stub = 133 if mobile else 150
+    middle = h / 2
+    s.fill(f"M0 0H{stub}V{h}H0Z", tone)
+    s.rule(stub, 0, stub, h, "ink", 3, ' stroke-dasharray="10 7"')
+    s.fill(DISPLAY.path(number, 112, stub/2, middle+40, "middle"), "paper" if not order or theme == "dark" else "ink")
+    x = stub+32
+    if mobile:
+        s.fill(LABEL.path(label, 54, x, 96), "ink")
+        s.fill(PIXEL.path(text, 52, x, 208), "ink")
+    else:
+        s.fill(LABEL.path(label, 54, x, 79), "ink")
+        s.fill(PIXEL.path(text, 32, x, 132), "ink")
+    cx, cy = (w-70, 188) if mobile else (w-85, middle)
+    s.add(f'<g transform="translate({cx} {cy})">')
+    s.fill("M-43 -8H14L-6 -28L6 -40L46 0L6 40L-6 28L14 8H-43Z", "ink")
+    s.add('</g>')
+    for corner in (0,h):
+        s.add(f'<circle cx="{stub}" cy="{corner}" r="12" fill="{s.t["ink"]}"/>')
+    write(directory, f"{name}{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 KACHI_GAME_STOPS = [
@@ -958,6 +940,8 @@ def render(directory):
     for theme in THEMES:
         for mobile in (False, True):
             masthead(directory, theme, mobile)
+            for order in (False, True):
+                entry_pass(directory, theme, mobile, order)
             challenge(directory, theme, mobile, False)
             challenge(directory, theme, mobile, True)
             answer_slip(directory, theme, mobile, False)

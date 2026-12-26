@@ -4,15 +4,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-dark.svg">
-  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="双色套印的 cookabc 和一枚 Kachi 硬币。两张词卡上，蓝色 rally 向上，红色 selloff 向下。">
+  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="刺猬读头条，猫头鹰看盘。cookabc 的财经练习室。">
 </picture>
 
-我是 **cookabc**，做了两款可以边玩边学的财经小工具。
+我是 **cookabc**。选张票，试一题。
 
-| | 先试一道题 | 直接开始 |
-|---|---|---|
-| **Kachi** | [读懂一个标题](#kachi) | [学财经英语 →](https://kachi-duo.vercel.app/) |
-| **交易街** | [试下一笔限价单](#kachi-game) | [用虚拟资金闯关 →](https://kachi-game.vercel.app/?seed=1042&tier=practice) |
+<p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="读一条新闻，选择涨还是跌"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="试下一笔限价单"></picture></a></p>
+
+直接玩　[财经英语 →](https://kachi-duo.vercel.app/)　·　[交易街 →](https://kachi-game.vercel.app/?seed=1042&tier=practice)
 
 <a name="kachi"></a>
 

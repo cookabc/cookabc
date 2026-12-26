@@ -4,15 +4,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/masthead-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/masthead-dark.svg">
-  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc in two inks with a Kachi coin and two trading cards. Blue rises for rally, red falls for selloff.">
+  <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc. A hedgehog reads the news alongside an owl at the trading board.">
 </picture>
 
-I’m **cookabc**. I build games that let you practise reading markets.
+I’m **cookabc**. Pick a ticket to try a market puzzle right here.
 
-| | Try a question | Open the app |
-|---|---|---|
-| **Kachi** | [Read a headline](#kachi) | [Learn in pairs →](https://kachi-duo.vercel.app/) |
-| **Trading Street** | [Place a limit order](#kachi-game) | [Play with virtual cash →](https://kachi-game.vercel.app/?seed=1042&tier=practice) |
+<p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="Read a headline and pick the missing word"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="Try placing a limit order"></picture></a></p>
+
+Jump into [Kachi →](https://kachi-duo.vercel.app/)　·　[Trading Street →](https://kachi-game.vercel.app/?seed=1042&tier=practice)
 
 <a name="kachi"></a>
 
