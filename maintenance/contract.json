@@ -7,12 +7,16 @@
     "tools/requirements.txt",
     "tools/course-snapshot.json",
     "tools/inventory.py",
+    "tools/weekly.py",
+    "tools/weekly-snapshot.json",
+    "tests/test_weekly.py",
     "README.md",
     "README.zh-CN.md"
   ],
   "runtime": [],
   "core": {
     "tools/check_assets.py": "math|re|struct|sys|xml\\.etree\\.ElementTree|zlib|html\\.parser|pathlib|urllib\\.parse",
+    "tools/weekly.py": "json|pathlib|re",
     "tools/publish.py": "shutil|tempfile|pathlib|check_assets"
   },
   "published": [

@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "prices",
+    "en": "Trading floor",
+    "zh": "交易大厅",
+    "terms": [
+      "rally",
+      "selloff"
+    ],
+    "starter": {
+      "answer": 1,
+      "clue": "A wave of selling sent shares down 6% in a broad ____.",
+      "en": "Sellers pushed prices down.",
+      "zh": "抛盘压低了股价。"
+    }
+  },
+  {
+    "slug": "port",
+    "en": "At the docks",
+    "zh": "码头见闻",
+    "terms": [
+      "supply",
+      "demand"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "A storm kept five tankers offshore, cutting the ____ of fuel.",
+      "en": "Fewer deliveries left less fuel available.",
+      "zh": "到货减少，可用燃料也减少了。"
+    }
+  },
+  {
+    "slug": "factory",
+    "en": "Factory shift",
+    "zh": "工厂夜班",
+    "terms": [
+      "capacity",
+      "output"
+    ],
+    "starter": {
+      "answer": 1,
+      "clue": "The line actually built 265 bikes yesterday. That was its daily ____.",
+      "en": "Count the finished bikes.",
+      "zh": "看实际造出了多少辆。"
+    }
+  },
+  {
+    "slug": "budget",
+    "en": "Town ledger",
+    "zh": "小镇账本",
+    "terms": [
+      "surplus",
+      "deficit"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "Taxes brought in $5m and spending totaled $4m, leaving a $1m ____.",
+      "en": "Receipts exceeded spending.",
+      "zh": "收入多于支出。"
+    }
+  },
+  {
+    "slug": "bakery",
+    "en": "Bakery accounts",
+    "zh": "面包店财报",
+    "terms": [
+      "revenue",
+      "earnings"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "The shop reported sales of $900 before expenses as ____.",
+      "en": "The headline counts sales before costs.",
+      "zh": "题目给的是扣除成本前的销售额。"
+    }
+  },
+  {
+    "slug": "cafe",
+    "en": "Coffee counter",
+    "zh": "咖啡柜台",
+    "terms": [
+      "profit",
+      "margin"
+    ],
+    "starter": {
+      "answer": 1,
+      "clue": "Keeping $2 on every $10 sale gives the café a 20% ____.",
+      "en": "A percentage of sales is a ratio.",
+      "zh": "用销售额的百分比表达利润率。"
+    }
+  },
+  {
+    "slug": "survey",
+    "en": "Analyst poll",
+    "zh": "分析师调查",
+    "terms": [
+      "consensus",
+      "estimate"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "The median view of 23 analysts set the market ____ at $8.",
+      "en": "The poll combines many views.",
+      "zh": "这里汇总了多位分析师的判断。"
+    }
+  },
+  {
+    "slug": "notes",
+    "en": "Bond desk",
+    "zh": "债券柜台",
+    "terms": [
+      "bond",
+      "yield"
+    ],
+    "starter": {
+      "answer": 1,
+      "clue": "At a price of $100, a $4 annual coupon gives a 4% current ____.",
+      "en": "Divide the coupon by the price.",
+      "zh": "年票息金额除以当前价格。"
+    }
+  },
+  {
+    "slug": "rates",
+    "en": "Policy meeting",
+    "zh": "议息会议",
+    "terms": [
+      "rate hike",
+      "rate cut"
+    ],
+    "starter": {
+      "answer": 1,
+      "clue": "The bank trimmed rates by a quarter point in its first ____ this year.",
+      "en": "Trimmed points to a reduction.",
+      "zh": "trimmed 表示下调。"
+    }
+  },
+  {
+    "slug": "fx",
+    "en": "Currency booth",
+    "zh": "外汇窗口",
+    "terms": [
+      "appreciate",
+      "depreciate"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "One coin now buys more dollars. Traders expect it to ____ further.",
+      "en": "Greater buying power means a stronger currency.",
+      "zh": "同样一枚硬币换到更多美元。"
+    }
+  },
+  {
+    "slug": "cycle",
+    "en": "Sales diary",
+    "zh": "销售日记",
+    "terms": [
+      "slump",
+      "rebound"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "Eight straight months of declining ticket sales deepened the ____.",
+      "en": "A long decline is still under way.",
+      "zh": "销量连续八个月下滑。"
+    }
+  },
+  {
+    "slug": "board",
+    "en": "Market board",
+    "zh": "行情看板",
+    "terms": [
+      "index",
+      "blue chip"
+    ],
+    "starter": {
+      "answer": 0,
+      "clue": "A new ____ tracks the combined performance of 90 shares.",
+      "en": "A basket is summarized in one measure.",
+      "zh": "一个数值概括一篮子股票的表现。"
+    }
+  }
+]

@@ -7,15 +7,22 @@
   <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="cookabc. A hedgehog reads the news alongside an owl at the trading board.">
 </picture>
 
-I’m **cookabc**. Pick a ticket to try a market puzzle right here.
+I’m **cookabc**. Can you spot the missing word in a market headline?
+
+<a href="https://kachi-duo.vercel.app/#weekly"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/weekly-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/weekly-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/weekly-dark.svg">
+  <img src="assets/proof-20261222/weekly-light.svg" width="1600" alt="Open Kachi Weekly for a fresh pair every Monday">
+</picture></a>
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="Read a headline and pick the missing word"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="Try placing a limit order"></picture></a></p>
 
-Jump into [Classic](https://kachi-duo.vercel.app/) · [Press Dash](https://kachi-duo.vercel.app/#press-dash) · [Trading Street](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
+[This week’s quiz](https://kachi-duo.vercel.app/#weekly) · [Classic](https://kachi-duo.vercel.app/) · [Press Dash](https://kachi-duo.vercel.app/#press-dash) · [Trading Street](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
-## 01　Kachi
+## 01　Kachi · Weekly sampler
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-mobile-dark.svg">
@@ -26,7 +33,7 @@ Jump into [Classic](https://kachi-duo.vercel.app/) · [Press Dash](https://kachi
 
 **Fill in the headline.** A wave of selling sent shares down 6% in a broad **_____**.
 
-Choose a word to check the clues.
+Open your answer, then try the same pair in two fresh stories.
 
 <details>
 <summary>A　rally</summary>
@@ -34,6 +41,8 @@ Choose a word to check the clues.
 **Check the direction.** A rally takes prices up. Try *Shares rose 6% in a broad rally.*
 
 [Read the headline again](#kachi)
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/prices/practice)
 
 </details>
 
@@ -50,6 +59,288 @@ Choose a word to check the clues.
 </picture>
 
 [Next, try a limit order →](#kachi-game)
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/prices/practice)
+
+</details>
+
+<details>
+<summary>Pick another pair to play here · 11</summary>
+
+<details>
+<summary>02　At the docks · supply / demand</summary>
+
+A storm kept five tankers offshore, cutting the **_____** of fuel.
+
+<details>
+<summary>A　supply</summary>
+
+**Correct · supply**　Fewer deliveries left less fuel available.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/port/practice)
+
+</details>
+
+<details>
+<summary>B　demand</summary>
+
+**Look again · supply**　Fewer deliveries left less fuel available.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/port/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>03　Factory shift · capacity / output</summary>
+
+The line actually built 265 bikes yesterday. That was its daily **_____**.
+
+<details>
+<summary>A　capacity</summary>
+
+**Look again · output**　Count the finished bikes.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/factory/practice)
+
+</details>
+
+<details>
+<summary>B　output</summary>
+
+**Correct · output**　Count the finished bikes.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/factory/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>04　Town ledger · surplus / deficit</summary>
+
+Taxes brought in $5m and spending totaled $4m, leaving a $1m **_____**.
+
+<details>
+<summary>A　surplus</summary>
+
+**Correct · surplus**　Receipts exceeded spending.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/budget/practice)
+
+</details>
+
+<details>
+<summary>B　deficit</summary>
+
+**Look again · surplus**　Receipts exceeded spending.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/budget/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>05　Bakery accounts · revenue / earnings</summary>
+
+The shop reported sales of $900 before expenses as **_____**.
+
+<details>
+<summary>A　revenue</summary>
+
+**Correct · revenue**　The headline counts sales before costs.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/bakery/practice)
+
+</details>
+
+<details>
+<summary>B　earnings</summary>
+
+**Look again · revenue**　The headline counts sales before costs.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/bakery/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>06　Coffee counter · profit / margin</summary>
+
+Keeping $2 on every $10 sale gives the café a 20% **_____**.
+
+<details>
+<summary>A　profit</summary>
+
+**Look again · margin**　A percentage of sales is a ratio.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/cafe/practice)
+
+</details>
+
+<details>
+<summary>B　margin</summary>
+
+**Correct · margin**　A percentage of sales is a ratio.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/cafe/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>07　Analyst poll · consensus / estimate</summary>
+
+The median view of 23 analysts set the market **_____** at $8.
+
+<details>
+<summary>A　consensus</summary>
+
+**Correct · consensus**　The poll combines many views.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/survey/practice)
+
+</details>
+
+<details>
+<summary>B　estimate</summary>
+
+**Look again · consensus**　The poll combines many views.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/survey/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>08　Bond desk · bond / yield</summary>
+
+At a price of $100, a $4 annual coupon gives a 4% current **_____**.
+
+<details>
+<summary>A　bond</summary>
+
+**Look again · yield**　Divide the coupon by the price.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/notes/practice)
+
+</details>
+
+<details>
+<summary>B　yield</summary>
+
+**Correct · yield**　Divide the coupon by the price.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/notes/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>09　Policy meeting · rate hike / rate cut</summary>
+
+The bank trimmed rates by a quarter point in its first **_____** this year.
+
+<details>
+<summary>A　rate hike</summary>
+
+**Look again · rate cut**　Trimmed points to a reduction.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/rates/practice)
+
+</details>
+
+<details>
+<summary>B　rate cut</summary>
+
+**Correct · rate cut**　Trimmed points to a reduction.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/rates/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>10　Currency booth · appreciate / depreciate</summary>
+
+One coin now buys more dollars. Traders expect it to **_____** further.
+
+<details>
+<summary>A　appreciate</summary>
+
+**Correct · appreciate**　Greater buying power means a stronger currency.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/fx/practice)
+
+</details>
+
+<details>
+<summary>B　depreciate</summary>
+
+**Look again · appreciate**　Greater buying power means a stronger currency.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/fx/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>11　Sales diary · slump / rebound</summary>
+
+Eight straight months of declining ticket sales deepened the **_____**.
+
+<details>
+<summary>A　slump</summary>
+
+**Correct · slump**　A long decline is still under way.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/cycle/practice)
+
+</details>
+
+<details>
+<summary>B　rebound</summary>
+
+**Look again · slump**　A long decline is still under way.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/cycle/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>12　Market board · index / blue chip</summary>
+
+A new **_____** tracks the combined performance of 90 shares.
+
+<details>
+<summary>A　index</summary>
+
+**Correct · index**　A basket is summarized in one measure.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/board/practice)
+
+</details>
+
+<details>
+<summary>B　blue chip</summary>
+
+**Look again · index**　A basket is summarized in one measure.
+
+[Try two new stories with this pair →](https://kachi-duo.vercel.app/#weekly/board/practice)
+
+</details>
+
+</details>
 
 </details>
 

@@ -19,7 +19,7 @@ class RenderContract(unittest.TestCase):
     def test_proof_covers_every_published_vector_without_local_capture_inputs(self):
         shutil.copytree(render.OUT, self.out, dirs_exist_ok=True)
         with patch.object(verify_render, "OUT", self.out):
-            self.assertEqual(verify_render.verify(), 48)
+            self.assertEqual(verify_render.verify(), 52)
             target = self.out / "masthead-dark.svg"
             source = target.read_bytes()
             target.write_bytes(source + b" ")

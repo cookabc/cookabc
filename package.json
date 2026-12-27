@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "verify:weekly": "node tools/verify-weekly.mjs",
     "test:capture": "node --test tests/*.test.mjs",
     "capture": "node tools/capture.mjs",
     "render:vectors": ".venv/bin/python tools/render.py --vectors",

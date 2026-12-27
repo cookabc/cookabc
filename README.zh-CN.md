@@ -7,15 +7,22 @@
   <img src="assets/proof-20261222/masthead-light.svg" width="1600" alt="刺猬读头条，猫头鹰看盘。cookabc 的财经练习室。">
 </picture>
 
-我是 **cookabc**。选张票，试一题。
+我是 **cookabc**。看一眼新闻，试试你能不能选对那个词。
+
+<a href="https://kachi-duo.vercel.app/#weekly"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/weekly-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/proof-20261222/weekly-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/weekly-dark.svg">
+  <img src="assets/proof-20261222/weekly-light.svg" width="1600" alt="打开 Kachi 财经周刊，每周一换一组易混词">
+</picture></a>
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="读一条新闻，选择涨还是跌"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="试下一笔限价单"></picture></a></p>
 
-直接玩　[经典学习](https://kachi-duo.vercel.app/) · [头条快跑](https://kachi-duo.vercel.app/#press-dash) · [交易街](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
+[本周题](https://kachi-duo.vercel.app/#weekly) · [经典学习](https://kachi-duo.vercel.app/) · [头条快跑](https://kachi-duo.vercel.app/#press-dash) · [交易街](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
-## 01　Kachi
+## 01　Kachi · 周刊试读
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/news-tape-mobile-dark.svg">
@@ -26,7 +33,7 @@
 
 **标题填空**　A wave of selling sent shares down 6% in a broad **_____**.
 
-点开你选的词，看标题里藏着什么线索。
+展开你选的词。答完后，可以用同一组词再读两条新短讯。
 
 <details>
 <summary>A　rally</summary>
@@ -34,6 +41,8 @@
 **再看一眼 down 6%。** rally 表示价格回升。换成 *Shares rose 6% in a broad rally* 就说得通了。
 
 [重读标题](#kachi)
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/prices/practice)
 
 </details>
 
@@ -50,6 +59,288 @@
 </picture>
 
 [下一题，限价下单 →](#kachi-game)
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/prices/practice)
+
+</details>
+
+<details>
+<summary>换组词，直接在这里答题 · 11</summary>
+
+<details>
+<summary>02　码头见闻 · supply / demand</summary>
+
+A storm kept five tankers offshore, cutting the **_____** of fuel.
+
+<details>
+<summary>A　supply</summary>
+
+**答对了 · supply**　到货减少，可用燃料也减少了。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/port/practice)
+
+</details>
+
+<details>
+<summary>B　demand</summary>
+
+**再看一眼 · supply**　到货减少，可用燃料也减少了。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/port/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>03　工厂夜班 · capacity / output</summary>
+
+The line actually built 265 bikes yesterday. That was its daily **_____**.
+
+<details>
+<summary>A　capacity</summary>
+
+**再看一眼 · output**　看实际造出了多少辆。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/factory/practice)
+
+</details>
+
+<details>
+<summary>B　output</summary>
+
+**答对了 · output**　看实际造出了多少辆。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/factory/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>04　小镇账本 · surplus / deficit</summary>
+
+Taxes brought in $5m and spending totaled $4m, leaving a $1m **_____**.
+
+<details>
+<summary>A　surplus</summary>
+
+**答对了 · surplus**　收入多于支出。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/budget/practice)
+
+</details>
+
+<details>
+<summary>B　deficit</summary>
+
+**再看一眼 · surplus**　收入多于支出。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/budget/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>05　面包店财报 · revenue / earnings</summary>
+
+The shop reported sales of $900 before expenses as **_____**.
+
+<details>
+<summary>A　revenue</summary>
+
+**答对了 · revenue**　题目给的是扣除成本前的销售额。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/bakery/practice)
+
+</details>
+
+<details>
+<summary>B　earnings</summary>
+
+**再看一眼 · revenue**　题目给的是扣除成本前的销售额。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/bakery/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>06　咖啡柜台 · profit / margin</summary>
+
+Keeping $2 on every $10 sale gives the café a 20% **_____**.
+
+<details>
+<summary>A　profit</summary>
+
+**再看一眼 · margin**　用销售额的百分比表达利润率。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/cafe/practice)
+
+</details>
+
+<details>
+<summary>B　margin</summary>
+
+**答对了 · margin**　用销售额的百分比表达利润率。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/cafe/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>07　分析师调查 · consensus / estimate</summary>
+
+The median view of 23 analysts set the market **_____** at $8.
+
+<details>
+<summary>A　consensus</summary>
+
+**答对了 · consensus**　这里汇总了多位分析师的判断。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/survey/practice)
+
+</details>
+
+<details>
+<summary>B　estimate</summary>
+
+**再看一眼 · consensus**　这里汇总了多位分析师的判断。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/survey/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>08　债券柜台 · bond / yield</summary>
+
+At a price of $100, a $4 annual coupon gives a 4% current **_____**.
+
+<details>
+<summary>A　bond</summary>
+
+**再看一眼 · yield**　年票息金额除以当前价格。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/notes/practice)
+
+</details>
+
+<details>
+<summary>B　yield</summary>
+
+**答对了 · yield**　年票息金额除以当前价格。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/notes/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>09　议息会议 · rate hike / rate cut</summary>
+
+The bank trimmed rates by a quarter point in its first **_____** this year.
+
+<details>
+<summary>A　rate hike</summary>
+
+**再看一眼 · rate cut**　trimmed 表示下调。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/rates/practice)
+
+</details>
+
+<details>
+<summary>B　rate cut</summary>
+
+**答对了 · rate cut**　trimmed 表示下调。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/rates/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>10　外汇窗口 · appreciate / depreciate</summary>
+
+One coin now buys more dollars. Traders expect it to **_____** further.
+
+<details>
+<summary>A　appreciate</summary>
+
+**答对了 · appreciate**　同样一枚硬币换到更多美元。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/fx/practice)
+
+</details>
+
+<details>
+<summary>B　depreciate</summary>
+
+**再看一眼 · appreciate**　同样一枚硬币换到更多美元。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/fx/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>11　销售日记 · slump / rebound</summary>
+
+Eight straight months of declining ticket sales deepened the **_____**.
+
+<details>
+<summary>A　slump</summary>
+
+**答对了 · slump**　销量连续八个月下滑。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/cycle/practice)
+
+</details>
+
+<details>
+<summary>B　rebound</summary>
+
+**再看一眼 · slump**　销量连续八个月下滑。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/cycle/practice)
+
+</details>
+
+</details>
+
+<details>
+<summary>12　行情看板 · index / blue chip</summary>
+
+A new **_____** tracks the combined performance of 90 shares.
+
+<details>
+<summary>A　index</summary>
+
+**答对了 · index**　一个数值概括一篮子股票的表现。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/board/practice)
+
+</details>
+
+<details>
+<summary>B　blue chip</summary>
+
+**再看一眼 · index**　一个数值概括一篮子股票的表现。
+
+[再做两道同组新题 →](https://kachi-duo.vercel.app/#weekly/board/practice)
+
+</details>
+
+</details>
 
 </details>
 

@@ -21,8 +21,8 @@ def write(directory, name, markup):
 MOTION = (
     ".plate{animation:register 2s cubic-bezier(.16,1,.3,1) .22s both}"
     ".plate-b{animation-name:register-b}"
-    "@keyframes register{from{transform:translate(-42px,-16px) rotate(-.8deg)}to{transform:translate(0,0) rotate(0)}}"
-    "@keyframes register-b{from{transform:translate(42px,16px) rotate(.8deg)}to{transform:translate(0,0) rotate(0)}}"
+    "@keyframes register{from{transform:translate(-5px,-2px) rotate(-.15deg)}to{transform:translate(0,0) rotate(0)}}"
+    "@keyframes register-b{from{transform:translate(5px,2px) rotate(.15deg)}to{transform:translate(0,0) rotate(0)}}"
     "@media (prefers-reduced-motion:reduce){.plate,.plate-b{animation:none}}"
 )
 
@@ -94,6 +94,36 @@ def masthead(directory, theme, mobile=False):
     for x in range(20, w, 40):
         s.add(f'<circle cx="{x}" cy="{h}" r="8" fill="{s.t["paper"]}"/>')
     write(directory, f"masthead{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
+
+
+def weekly_pass(directory, theme, mobile):
+    from weekly import ISSUES
+
+    w, h = (800, 176) if mobile else (1600, 164)
+    s = Sheet(w, h, theme, "Kachi Weekly", "每周一题 · Open this week’s headline")
+    s.rule(0, 3, w, 3, "ink", 6)
+    s.rule(0, h-3, w, h-3, "ink", 6)
+    s.add(f'<g transform="translate({28 if mobile else 46} {37 if mobile else 31}) rotate(-6 52 50)">')
+    s.fill("M0 0H106V106H0Z", "a")
+    s.fill("M6 28H100V100H6Z", "paper")
+    for x in (22, 76):
+        s.fill(f"M{x} -12h8v28h-8Z", "ink")
+    s.fill(LABEL.path("MON", 43, 53, 80, "middle"), "ink")
+    s.add("</g>")
+    x = 164 if mobile else 192
+    two_plates(s, DISPLAY.path("KACHI WEEKLY", 76 if mobile else 92, x, 82 if mobile else 114), offset=2)
+    if mobile:
+        s.fill(PIXEL.path("本周题   /   每周一更新", 34, x, 136), "ink")
+    else:
+        s.fill(PIXEL.path("每周一题", 46, 946, 75), "ink")
+        s.fill(LABEL.path(f"{len(ISSUES)} PAIRS    /    NEW ON MONDAY", 32, 946, 122), "a")
+    stop = w-148
+    s.rule(stop, 7, stop, h-7, "ink", 3, ' stroke-dasharray="9 9"')
+    s.add(f'<g transform="translate({w-73} {h//2})">')
+    s.add(f'<circle r="52" fill="{s.t["b"]}"/>')
+    s.fill("M-33 -7H9L-6 -22L4 -32L36 0L4 32L-6 22L9 7H-33Z", "paper" if theme == "dark" else "ink")
+    s.add("</g>")
+    write(directory, f"weekly{'-mobile' if mobile else ''}-{theme}.svg", s.svg())
 
 
 def entry_pass(directory, theme, mobile, order):
@@ -585,6 +615,7 @@ def render_vectors(directory):
     for theme in THEMES:
         for mobile in (False, True):
             masthead(directory, theme, mobile)
+            weekly_pass(directory, theme, mobile)
             for order in (False, True):
                 entry_pass(directory, theme, mobile, order)
             challenge(directory, theme, mobile, False)
