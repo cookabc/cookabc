@@ -38,11 +38,16 @@ async function capture(browser, folder, name, options) {
         } else {
             const today = page.locator('.today .btn')
             await today.waitFor()
+            const race = page.locator('[data-dash]')
+            await race.waitFor()
             const welcome = page.getByRole('button', { name: 'Got it', exact: true }).first()
             if (await welcome.isVisible()) await welcome.click()
             if (options === phone) {
-                await today.click()
-                await page.locator('.twin').first().waitFor()
+                await race.click()
+                if (new URL(page.url()).hash !== '#press-dash') throw new Error('Unexpected Press Dash route')
+                await page.locator('[data-pace="calm"]').click()
+                await page.locator('[data-dash-start]').click()
+                await page.locator('[data-dash-clue]').waitFor()
             }
         }
         await page.waitForFunction(() => document.fonts.status === 'loaded' &&

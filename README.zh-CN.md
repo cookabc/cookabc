@@ -11,7 +11,7 @@
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="读一条新闻，选择涨还是跌"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="试下一笔限价单"></picture></a></p>
 
-直接玩　[财经英语 →](https://kachi-duo.vercel.app/)　·　[交易街 →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
+直接玩　[经典学习](https://kachi-duo.vercel.app/) · [头条快跑](https://kachi-duo.vercel.app/#press-dash) · [交易街](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
@@ -156,7 +156,7 @@
 
 ## 继续玩
 
-**[开始学财经英语 →](https://kachi-duo.vercel.app/)** · [源码](https://github.com/cookabc/Kachi)
+**[财经英语 · 经典学习 →](https://kachi-duo.vercel.app/)** · **[头条快跑 →](https://kachi-duo.vercel.app/#press-dash)** · [源码](https://github.com/cookabc/Kachi)
 
 <a href="https://kachi-duo.vercel.app/">
 <picture>
@@ -167,14 +167,14 @@
 </picture>
 </a>
 
-双胞胎教学卡，配插画、音标和真人录音 · 八种题型，从读财经标题到找回测漏洞 · 不扣血、不判失败，答错的题会在课末再来一次 · 每组词对单独做间隔复习 · 离线可用的 PWA，无需账号，进度只存在本机。
+读到 *selloff* 犹豫了一下？用经典学习对照两个词，听一遍例句里的关键词。想试试手速，就去头条快跑追稿。看错了方向，还能在下一句里翻盘。
 
-<a href="https://kachi-duo.vercel.app/">
+<a href="https://kachi-duo.vercel.app/#press-dash">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/kachi-screens-mobile-dark.png">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/kachi-screens-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/kachi-screens-dark.png">
-  <img src="assets/proof-20261222/kachi-screens-light.png" width="1600" alt="Kachi 线上实拍：桌面端首页上的下一组词对 rally / selloff，以及手机上的双胞胎教学卡。">
+  <img src="assets/proof-20261222/kachi-screens-light.png" width="1600" alt="电脑上并排比较 rally 和 selloff，手机上跟着小刺猬玩头条快跑。">
 </picture>
 </a>
 
@@ -203,7 +203,7 @@
 <details>
 <summary>关于这几张版样</summary>
 
-每张版样都只用两种油墨，像一张孔版印刷的打样：蓝色印学到手、能留下的，红色印风险线和会让你失手的地方。版上的每个词都来自公开产品：Kachi 的 rally / selloff 卡片与 cookabc/Kachi 的课程数字，和 cookabc/kachi-game 的六站路线与规则。截图是 2026-12-22 在 1440 px 和 390 px 宽度下拍摄的线上实拍，没有修图；数字取自各仓库当天的版本。
+蓝色标出学到的东西，红色提醒你注意风险。练习题取材于 Kachi 和交易街，电脑与手机画面均来自可玩的版本。
 
 </details>
 

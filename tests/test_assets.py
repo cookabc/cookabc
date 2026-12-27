@@ -168,6 +168,23 @@ class PublishTests(unittest.TestCase):
 
 
 class ProfileNavigationTests(unittest.TestCase):
+    def test_both_profiles_offer_classic_and_dash_before_the_first_question(self):
+        import json
+
+        root = Path(__file__).resolve().parents[1]
+        layout = json.loads((root / "tools/capture-layout.json").read_text())
+        home = "https://" + layout["sites"]["kachi"] + "/"
+        dash = home + "#press-dash"
+        for name in ("README.md", "README.zh-CN.md"):
+            text = (root / name).read_text()
+            intro = text.split('<a name="kachi">', 1)[0]
+            for link in (home, dash):
+                self.assertIn("](" + link + ")", intro, name)
+            _, page, _ = profile_contract(root / name)
+            targets = {images[-1][1].split("/")[-1]: href for href, images in page.pictures if href}
+            self.assertEqual(targets["kachi-proof-light.svg"], home)
+            self.assertEqual(targets["kachi-screens-light.png"], dash)
+
     def test_each_challenge_has_a_direct_accessible_ticket(self):
         root = Path(__file__).resolve().parents[1]
         for name in ("README.md", "README.zh-CN.md"):

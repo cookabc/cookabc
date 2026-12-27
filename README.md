@@ -11,7 +11,7 @@ I’m **cookabc**. Pick a ticket to try a market puzzle right here.
 
 <p><a href="#kachi"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/headline-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/headline-pass-dark.svg">  <img src="assets/proof-20261222/headline-pass-light.svg" width="49%" alt="Read a headline and pick the missing word"></picture></a> <a href="#kachi-game"><picture>  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-mobile-dark.svg">  <source media="(max-width: 600px)" srcset="assets/proof-20261222/order-pass-mobile-light.svg">  <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/order-pass-dark.svg">  <img src="assets/proof-20261222/order-pass-light.svg" width="49%" alt="Try placing a limit order"></picture></a></p>
 
-Jump into [Kachi →](https://kachi-duo.vercel.app/)　·　[Trading Street →](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
+Jump into [Classic](https://kachi-duo.vercel.app/) · [Press Dash](https://kachi-duo.vercel.app/#press-dash) · [Trading Street](https://kachi-game.vercel.app/?seed=72&tier=practice&focus=orders)
 
 <a name="kachi"></a>
 
@@ -156,7 +156,7 @@ The owl hands you three tickets. You have **$9,051.50** in play money and the of
 
 ## Keep playing
 
-**[Learn finance English in pairs →](https://kachi-duo.vercel.app/)** · [Source](https://github.com/cookabc/Kachi)
+**[Finance English · Classic →](https://kachi-duo.vercel.app/)** · **[Press Dash →](https://kachi-duo.vercel.app/#press-dash)** · [Source](https://github.com/cookabc/Kachi)
 
 <a href="https://kachi-duo.vercel.app/">
 <picture>
@@ -167,14 +167,14 @@ The owl hands you three tickets. You have **$9,051.50** in play money and the of
 </picture>
 </a>
 
-Twin teach cards with art, IPA and recorded audio · eight exercise types, from headlines to spot-the-flaw audits · no hearts, no failing — a miss comes back once as a rehearsal · spaced review per pair · offline PWA, no account, progress stays on your device.
+Did *selloff* make you pause? Compare the two words in Classic and listen to each one. For a quicker round, chase a story in Press Dash. Miss a word and you’ll get another shot at it in a headline.
 
-<a href="https://kachi-duo.vercel.app/">
+<a href="https://kachi-duo.vercel.app/#press-dash">
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-20261222/kachi-screens-mobile-dark.png">
   <source media="(max-width: 600px)" srcset="assets/proof-20261222/kachi-screens-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="assets/proof-20261222/kachi-screens-dark.png">
-  <img src="assets/proof-20261222/kachi-screens-light.png" width="1600" alt="Live captures of Kachi: the desktop home with the next pair, rally / selloff, and the twin teach card on a phone.">
+  <img src="assets/proof-20261222/kachi-screens-light.png" width="1600" alt="Compare rally with selloff on desktop and chase the next story in Press Dash on a phone.">
 </picture>
 </a>
 
@@ -203,7 +203,7 @@ Take $10,000 in play money through six stops. Pick one of three tickets at each 
 <details>
 <summary>About these sheets</summary>
 
-Each sheet is printed in two inks, like a risograph proof: blue for what you learn and keep, red for the risk line and what catches you out. Every word on them comes from the public products — Kachi’s rally / selloff card and counts from cookabc/Kachi, and the six-stop route and rules from cookabc/kachi-game. The screens are unretouched captures of the live sites, kachi-duo.vercel.app and kachi-game.vercel.app, taken on 22 December 2026 at 1440 px and 390 px wide.
+Blue marks what you learned. Red flags a risk. The questions come from Kachi and Trading Street. The desktop and phone screenshots show the playable builds.
 
 </details>
 

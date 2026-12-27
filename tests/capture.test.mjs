@@ -16,7 +16,15 @@ test('a failed last view preserves every existing capture', async t => {
     await copyFile(new URL('../tools/capture-layout.json', import.meta.url), join(root, 'tools/capture-layout.json'))
     let fail = false
     let requests = 0
+    let dashStarts = 0
+    let wrongRoute = false
     const server = createServer((req, res) => {
+        if (req.url === '/played') {
+            dashStarts++
+            res.writeHead(204)
+            res.end()
+            return
+        }
         const game = req.url.startsWith('/game')
         if (game) requests++
         res.writeHead(game && fail && requests === 4 ? 503 : 200, { 'Content-Type': 'text/html' })
@@ -25,7 +33,11 @@ test('a failed last view preserves every existing capture', async t => {
         res.end(game ? `<body class="painted"><script>window.__GA__={}</script>
             <button data-ga-ui="start" onclick="document.querySelector('.ticket').hidden=false">Start</button>
             <p class="ticket" hidden>Ticket</p>` : `<div class="today"><button class="btn"
-            onclick="document.querySelector('.twin').hidden=false">Learn</button></div><p class="twin" hidden>Twin</p>`)
+            onclick="document.querySelector('.twin').hidden=false">Learn</button></div><p class="twin" hidden>Twin</p>
+            <a data-dash href="${wrongRoute ? '#wrong' : '#press-dash'}">Press Dash</a>
+            <button data-pace="calm">Practice</button>
+            <button data-dash-start onclick="fetch('/played').then(()=>document.querySelector('h2').hidden=false)">Start</button>
+            <h2 data-dash-clue hidden>In context</h2>`)
     })
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     t.after(() => server.close())
@@ -42,6 +54,12 @@ test('a failed last view preserves every existing capture', async t => {
     original.forEach((bytes, i) => assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)],
         files[i].endsWith('-phone.png') ? [780, 1688] : [2880, 1800]))
     assert.equal(requests, 2)
+    assert.equal(dashStarts, 1)
+    wrongRoute = true
+    await assert.rejects(run(), /Unexpected Press Dash route/)
+    assert.deepEqual(await read(), original)
+    assert.equal(requests, 2)
+    wrongRoute = false
     fail = true
     await assert.rejects(run(), /kachi-game-desktop: HTTP 503/)
     assert.deepEqual(await read(), original)

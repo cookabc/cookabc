@@ -118,7 +118,7 @@ def frame(directory, name, theme, dk, ph):
         plate_frame(canvas, (x, y, x + ph_w, y + ph.height), theme)
         draw = ImageDraw.Draw(canvas)
         draw.text((margin, 72), host.upper(), font=font, fill=t["ink"])
-        draw.text((margin, y + ph.height + 44), f"PHONE · {LAYOUT['phone']['width']} PX · 2026-12-22", font=font, fill=t["ink"])
+        draw.text((margin, y + ph.height + 44), f"PHONE · {LAYOUT['phone']['width']} PX", font=font, fill=t["ink"])
     else:
         h = dk.height
         canvas = Image.new("RGB", (W, H), t["paper"])
@@ -132,7 +132,7 @@ def frame(directory, name, theme, dk, ph):
         draw.text((margin, top + h + 44), f"DESKTOP · {LAYOUT['desktop']['width']} PX", font=font, fill=t["ink"])
         label = f"PHONE · {LAYOUT['phone']['width']} PX"
         draw.text((px, top + h + 44), label, font=font, fill=t["ink"])
-        right = "UNRETOUCHED · 2026-12-22"
+        right = "CLASSIC + PRESS DASH" if name == "kachi" else "TRADING STREET"
         draw.text((W - margin - draw.textlength(right, font=font), 72), right, font=font, fill=t["ink"])
     crop_marks(draw, canvas.size, theme)
     out = directory / filename(name, theme, mobile)
